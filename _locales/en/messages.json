@@ -114,7 +114,7 @@
     "message": "KYUMI Page Translator — settings"
   },
   "version": {
-    "message": "1.0.0"
+    "message": "1.1.0"
   },
   "statusIdle": {
     "message": "This page is not translated"
@@ -181,5 +181,68 @@
   },
   "menuTranslateSelectionTitle": {
     "message": "Translate the selected text on the page"
+  },
+  "sectionTranslation": {
+    "message": "Translation"
+  },
+  "sectionPages": {
+    "message": "Pages"
+  },
+  "sectionInterface": {
+    "message": "Interface"
+  },
+  "sectionAbout": {
+    "message": "About"
+  },
+  "settingSourceLang": {
+    "message": "Source language by default"
+  },
+  "settingShowTooltip": {
+    "message": "Show original on hover (tooltip)"
+  },
+  "settingTranslateSelection": {
+    "message": "Translate selected text (context menu)"
+  },
+  "settingAutoDelay": {
+    "message": "Auto-translate delay (seconds)"
+  },
+  "settingAutoDelayHint": {
+    "message": "Delay before translating a page in \"Always translate\" mode."
+  },
+  "settingMaxNodes": {
+    "message": "Max text nodes per page"
+  },
+  "settingMaxNodesHint": {
+    "message": "0 — use the default (8000)."
+  },
+  "settingMaxChunk": {
+    "message": "Max characters per request chunk"
+  },
+  "settingMaxChunkHint": {
+    "message": "0 — use the default (3000)."
+  },
+  "settingTestTitle": {
+    "message": "Test translation"
+  },
+  "settingTestBtn": {
+    "message": "Test"
+  },
+  "settingTestOk": {
+    "message": "Works: \"Hello\" → \"{out}\""
+  },
+  "settingTestErr": {
+    "message": "Error: {err}"
+  },
+  "settingOpenExtension": {
+    "message": "Open extension page"
+  },
+  "settingLinks": {
+    "message": "GitHub · Releases · Issues · Changelog"
+  },
+  "settingUnblockAll": {
+    "message": "Unblock all"
+  },
+  "settingBlockedCount": {
+    "message": "Blocked: {n}"
   }
 }

@@ -285,6 +285,16 @@
     });
   }
 
+  function nodeLimit() {
+    var n = Number(settings.maxNodes);
+    return n > 0 ? Math.min(50000, Math.floor(n)) : D.MAX_NODES;
+  }
+
+  function chunkLimit() {
+    var n = Number(settings.maxChunkChars);
+    return n > 0 ? Math.min(10000, Math.floor(n)) : D.MAX_CHUNK;
+  }
+
   function ensureWidget() {
     if (!widget) widget = W.create();
     return widget;
@@ -406,11 +416,11 @@
       session.records = [];
     }
 
-    var nodes = D.collectFrom(document.body || document.documentElement);
+    var nodes = D.collectFrom(document.body || document.documentElement, nodeLimit());
     // Put nodes on screen first so the visible text gets translated before
     // the rest of a long page.
     nodes = prioritizeVisible(nodes);
-    var chunks = D.buildChunks(nodes);
+    var chunks = D.buildChunks(nodes, chunkLimit());
     if (!chunks.length) {
       session.busy = false;
       session.active = false;
@@ -769,7 +779,7 @@
 
   var tooltip = self.KyumiTooltip.create({
     originalByNode: originalByNode,
-    isActive: function () { return session.active; },
+    isActive: function () { return session.active && settings.showTooltip !== false; },
     ensureWidget: ensureWidget,
     getWidget: function () { return widget; }
   });
@@ -799,7 +809,7 @@
     }
 
     if (msg.type === "translateSelection") {
-      translateSelection();
+      if (settings.translateSelection !== false) translateSelection();
       sendResponse({ ok: true });
       return;
     }
@@ -828,7 +838,7 @@
 
   // Settings that affect what the offer bar shows. Other keys (sourceLang,
   // etc.) must not trigger a full re-render of the bar.
-  var OFFER_SETTING_KEYS = ["targetLang", "offerMode", "blockedSites", "interfaceLang"];
+  var OFFER_SETTING_KEYS = ["targetLang", "sourceLang", "offerMode", "blockedSites", "interfaceLang"];
 
   function applySettings(changedKeys) {
     var relevant = changedKeys.some(function (k) { return OFFER_SETTING_KEYS.indexOf(k) !== -1; });
@@ -888,7 +898,11 @@
       if (settings.offerMode === "always" && pageLang && pageLang !== targetLang() &&
           !U.isBlocked(host(), settings.blockedSites)) {
         offerBlockedForPage = true;
-        startTranslation({ from: "auto", to: targetLang() });
+        var delayMs = Math.max(0, Math.min(10, Number(settings.autoTranslateDelaySec) || 0)) * 1000;
+        setTimeout(function () {
+          if (session.active || session.busy) return;
+          startTranslation({ from: "auto", to: targetLang() });
+        }, delayMs);
       } else if (shouldOffer()) {
         setTimeout(function () {
           if (shouldOffer()) showOffer();

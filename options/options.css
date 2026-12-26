@@ -158,3 +158,17 @@ button:disabled { opacity: 0.55; cursor: default; }
   font-size: 12px;
   min-height: 16px;
 }
+
+.check {
+  display: flex; align-items: center; gap: 9px; cursor: pointer;
+  font-size: 13px; color: var(--text);
+}
+.check input[type="checkbox"] {
+  width: 16px; height: 16px; margin: 0; flex: 0 0 auto;
+  accent-color: var(--orange);
+}
+
+.about-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.about-row .hint { overflow-wrap: anywhere; }

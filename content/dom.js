@@ -75,8 +75,9 @@ var KyumiDom = (function () {
     return !!(rects && rects.length);
   }
 
-  function textNodesIn(root) {
+  function textNodesIn(root, maxNodes) {
     var out = [];
+    var limit = (typeof maxNodes === "number" && maxNodes > 0) ? maxNodes : MAX_NODES;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         var parent = node.parentElement;
@@ -89,12 +90,12 @@ var KyumiDom = (function () {
       }
     });
     var n;
-    while ((n = walker.nextNode()) && out.length < MAX_NODES) out.push(n);
+    while ((n = walker.nextNode()) && out.length < limit) out.push(n);
     return out;
   }
 
-  function collectFrom(root) {
-    return textNodesIn(root || document.documentElement);
+  function collectFrom(root, maxNodes) {
+    return textNodesIn(root || document.documentElement, maxNodes);
   }
 
   // Split a long text into <= MAX_CHUNK pieces, preferring sentence/word
@@ -134,10 +135,11 @@ var KyumiDom = (function () {
   // text can be mapped back node-by-node. A node longer than MAX_CHUNK is
   // split into `parts`; chunkPayload() returns those parts as separate q
   // entries so no single query can blow past the URL budget.
-  function buildChunks(nodes) {
+  function buildChunks(nodes, maxChunk) {
     var chunks = [];
     var current = { nodes: [], length: 0 };
     var sep = "\n";
+    var limit = (typeof maxChunk === "number" && maxChunk > 0) ? maxChunk : MAX_CHUNK;
 
     function flush() {
       if (current.nodes.length) {
@@ -148,13 +150,13 @@ var KyumiDom = (function () {
 
     nodes.forEach(function (node) {
       var text = node.nodeValue || "";
-      if (text.length > MAX_CHUNK) {
+      if (text.length > limit) {
         flush();
-        var parts = splitOversized(text, MAX_CHUNK).map(function (p) { return p.text; });
+        var parts = splitOversized(text, limit).map(function (p) { return p.text; });
         chunks.push({ nodes: [node], length: text.length, parts: parts });
         return;
       }
-      if (current.length && current.length + text.length + sep.length > MAX_CHUNK) {
+      if (current.length && current.length + text.length + sep.length > limit) {
         flush();
       }
       current.nodes.push(node);

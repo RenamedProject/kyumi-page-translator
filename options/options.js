@@ -10,19 +10,38 @@
   var t = function (key) { return key; };
   var settings = S.defaults();
 
+  var REPO = "https://github.com/RenamedProject/kyumi-page-translator";
+
   var $ = function (id) { return document.getElementById(id); };
 
+  // ---- language lists -----------------------------------------------------
+
+  function fallbackTargetList(loc) {
+    return U.TARGET_LANGS.map(function (l) { return { code: l.code, name: U.langName(l.code, loc) }; });
+  }
+
   function renderLangs(loc) {
-    var sel = $("targetLang");
-    sel.innerHTML = "";
-    var targetList = langLists
-      ? langLists.target
-      : U.TARGET_LANGS.map(function (l) { return { code: l.code, name: U.langName(l.code, loc) }; });
-    targetList.forEach(function (l) {
+    var targetSel = $("targetLang");
+    var sourceSel = $("sourceLang");
+
+    targetSel.innerHTML = "";
+    (langLists ? langLists.target : fallbackTargetList(loc)).forEach(function (l) {
       var o = document.createElement("option");
       o.value = l.code;
       o.textContent = l.name || U.langName(l.code, loc);
-      sel.appendChild(o);
+      targetSel.appendChild(o);
+    });
+
+    sourceSel.innerHTML = "";
+    var auto = document.createElement("option");
+    auto.value = "auto";
+    auto.textContent = t("langAuto");
+    sourceSel.appendChild(auto);
+    (langLists ? langLists.target : fallbackTargetList(loc)).forEach(function (l) {
+      var o = document.createElement("option");
+      o.value = l.code;
+      o.textContent = l.name || U.langName(l.code, loc);
+      sourceSel.appendChild(o);
     });
   }
 
@@ -35,13 +54,24 @@
     }).catch(function () { return null; });
   }
 
+  // ---- blocked sites chips -------------------------------------------------
+
+  function blockedListFromTextarea() {
+    return ($("blockedSites").value || "").split(/[\n,]+/)
+      .map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+  }
+
+  function writeBlockedList(list) {
+    $("blockedSites").value = list.join("\n");
+    renderBlockedChips();
+  }
+
   // Blocked sites as removable chips (kept in sync with the textarea).
   function renderBlockedChips() {
     var wrap = $("blocked-chips");
     if (!wrap) return;
     wrap.innerHTML = "";
-    var list = ($("blockedSites").value || "").split(/[\n,]+/)
-      .map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+    var list = blockedListFromTextarea();
     if (!list.length) {
       var empty = document.createElement("span");
       empty.className = "hint";
@@ -60,15 +90,19 @@
       rm.textContent = "×";
       rm.title = t("settingBlockedRemove");
       rm.addEventListener("click", function () {
-        var left = list.filter(function (x) { return x !== site; });
-        $("blockedSites").value = left.join("\n");
-        renderBlockedChips();
+        writeBlockedList(list.filter(function (x) { return x !== site; }));
       });
       chip.appendChild(txt);
       chip.appendChild(rm);
       wrap.appendChild(chip);
     });
+    if ($("unblock-all-btn")) {
+      $("unblock-all-btn").hidden = false;
+      $("blocked-count").textContent = t("settingBlockedCount", [list.length]);
+    }
   }
+
+  // ---- texts ---------------------------------------------------------------
 
   function renderTexts() {
     var loc = S.resolveLocale(settings.interfaceLang);
@@ -76,41 +110,77 @@
     $("title").textContent = t("optionsTitle");
     $("version").textContent = t("version");
 
-    $("h-behavior").textContent = t("settingOfferMode");
+    $("h-translation").textContent = t("sectionTranslation");
+    $("l-source").textContent = t("settingSourceLang");
     $("l-target").textContent = t("settingTargetLang");
     $("l-offer").textContent = t("offerMode");
     $("opt-offer-ask").textContent = t("offerAsk");
     $("opt-offer-always").textContent = t("offerAlways");
     $("opt-offer-never").textContent = t("offerNever");
+    $("l-auto-delay").textContent = t("settingAutoDelay");
+    $("auto-delay-hint").textContent = t("settingAutoDelayHint");
+
+    $("h-pages").textContent = t("sectionPages");
+    $("l-show-tooltip").textContent = t("settingShowTooltip");
+    $("l-translate-selection").textContent = t("settingTranslateSelection");
+    $("l-max-nodes").textContent = t("settingMaxNodes");
+    $("max-nodes-hint").textContent = t("settingMaxNodesHint");
+    $("l-max-chunk").textContent = t("settingMaxChunk");
+    $("max-chunk-hint").textContent = t("settingMaxChunkHint");
 
     $("h-blocked").textContent = t("settingBlockedSites");
     $("l-blocked").textContent = t("settingBlockedSites");
     $("blocked-hint").textContent = t("settingBlockedSitesHint");
+    if ($("unblock-all-btn")) $("unblock-all-btn").textContent = t("settingUnblockAll");
 
-    $("h-interface").textContent = t("settingInterfaceLang");
+    $("h-interface").textContent = t("sectionInterface");
     $("l-interface-lang").textContent = t("settingInterfaceLang");
     $("opt-iface-auto").textContent = t("settingInterfaceLangAuto");
     $("opt-iface-ru").textContent = "Русский";
     $("opt-iface-en").textContent = "English";
+    $("shortcuts-hint").textContent = t("settingShortcutsHint");
+
+    $("h-about").textContent = t("sectionAbout");
+    $("test-btn").textContent = t("settingTestBtn");
+    $("open-ext-btn").textContent = t("settingOpenExtension");
+    $("about-links").textContent = t("settingLinks");
 
     $("save-btn").textContent = t("settingSave");
     $("reset-btn").textContent = t("settingReset");
-    var sc = $("shortcuts-hint");
-    if (sc) sc.textContent = t("settingShortcutsHint");
 
     renderLangs(loc);
     renderBlockedChips();
   }
 
-  // Single place that applies stored values to the controls (targetLang
-  // selection lives here, not in renderLangs, so the list builder has no
-  // hidden side effects).
+  // ---- values --------------------------------------------------------------
+
   function fillValues(values) {
     var v = values || settings;
+    $("sourceLang").value = v.sourceLang || "auto";
     $("targetLang").value = v.targetLang || "ru";
     $("offerMode").value = v.offerMode || "ask";
+    $("autoTranslateDelaySec").value = v.autoTranslateDelaySec === undefined ? 0.35 : v.autoTranslateDelaySec;
+    $("showTooltip").checked = v.showTooltip !== false;
+    $("translateSelection").checked = v.translateSelection !== false;
+    $("maxNodes").value = v.maxNodes === undefined ? 0 : v.maxNodes;
+    $("maxChunkChars").value = v.maxChunkChars === undefined ? 0 : v.maxChunkChars;
     $("blockedSites").value = (v.blockedSites || []).join("\n");
     $("interfaceLang").value = v.interfaceLang || "auto";
+  }
+
+  function collect() {
+    return {
+      sourceLang: $("sourceLang").value,
+      targetLang: $("targetLang").value,
+      offerMode: $("offerMode").value,
+      autoTranslateDelaySec: Math.max(0, Math.min(10, parseFloat($("autoTranslateDelaySec").value) || 0)),
+      showTooltip: $("showTooltip").checked,
+      translateSelection: $("translateSelection").checked,
+      maxNodes: Math.max(0, parseInt($("maxNodes").value, 10) || 0),
+      maxChunkChars: Math.max(0, parseInt($("maxChunkChars").value, 10) || 0),
+      blockedSites: blockedListFromTextarea(),
+      interfaceLang: $("interfaceLang").value
+    };
   }
 
   function flashSaved(text) {
@@ -121,19 +191,6 @@
     }, 1600);
   }
 
-  function collect() {
-    var blocked = $("blockedSites").value
-      .split(/[\n,]+/)
-      .map(function (s) { return s.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, ""); })
-      .filter(Boolean);
-    return {
-      targetLang: $("targetLang").value,
-      offerMode: $("offerMode").value,
-      blockedSites: blocked,
-      interfaceLang: $("interfaceLang").value
-    };
-  }
-
   function reloadTexts() {
     return S.tFor(settings.interfaceLang).then(function (fn) {
       t = fn;
@@ -141,10 +198,38 @@
     }).then(function () {
       var current = collect();
       renderTexts();
-      // renderTexts() rebuilt the language list; restore the unsaved selection.
+      // the language lists were rebuilt; restore the unsaved selections
+      $("sourceLang").value = current.sourceLang;
       $("targetLang").value = current.targetLang;
     });
   }
+
+  // ---- "test translation" button -------------------------------------------
+
+  function runTest() {
+    var out = $("test-result");
+    out.textContent = "…";
+    out.className = "hint";
+    var from = $("sourceLang").value === "auto" ? "en" : $("sourceLang").value;
+    var to = $("targetLang").value || "ru";
+    chrome.runtime.sendMessage({ __kyumi: true, type: "translate", chunks: ["Hello"], from: from, to: to }, function (resp) {
+      if (chrome.runtime.lastError) {
+        out.textContent = t("settingTestErr", ["runtime error"]);
+        out.className = "hint warn";
+        return;
+      }
+      if (resp && resp.ok && resp.translations && resp.translations[0]) {
+        out.textContent = t("settingTestOk", [resp.translations[0]]);
+        out.className = "hint ok";
+      } else {
+        var code = (resp && resp.code) || "api";
+        out.textContent = t("settingTestErr", [code]);
+        out.className = "hint warn";
+      }
+    });
+  }
+
+  // ---- binding ---------------------------------------------------------------
 
   function bind() {
     $("blockedSites").addEventListener("input", renderBlockedChips);
@@ -152,6 +237,16 @@
     $("interfaceLang").addEventListener("change", function () {
       settings.interfaceLang = $("interfaceLang").value;
       reloadTexts();
+    });
+
+    $("test-btn").addEventListener("click", runTest);
+
+    $("open-ext-btn").addEventListener("click", function () {
+      chrome.tabs.create({ url: REPO });
+    });
+
+    $("unblock-all-btn").addEventListener("click", function () {
+      writeBlockedList([]);
     });
 
     $("form").addEventListener("submit", function (ev) {
@@ -167,6 +262,7 @@
       S.reset().then(S.getAll).then(function (st) {
         settings = st;
         reloadTexts().then(function () {
+          fillValues();
           flashSaved(t("settingResetDone"));
         });
       });

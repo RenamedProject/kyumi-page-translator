@@ -114,7 +114,7 @@
     "message": "KYUMI Page Translator — настройки"
   },
   "version": {
-    "message": "1.0.0"
+    "message": "1.1.0"
   },
   "statusIdle": {
     "message": "Страница не переведена"
@@ -181,5 +181,68 @@
   },
   "menuTranslateSelectionTitle": {
     "message": "Перевести выделенный текст на странице"
+  },
+  "sectionTranslation": {
+    "message": "Перевод"
+  },
+  "sectionPages": {
+    "message": "Страницы"
+  },
+  "sectionInterface": {
+    "message": "Интерфейс"
+  },
+  "sectionAbout": {
+    "message": "О программе"
+  },
+  "settingSourceLang": {
+    "message": "Язык оригинала по умолчанию"
+  },
+  "settingShowTooltip": {
+    "message": "Показывать оригинал при наведении (тултип)"
+  },
+  "settingTranslateSelection": {
+    "message": "Переводить выделенный текст (контекстное меню)"
+  },
+  "settingAutoDelay": {
+    "message": "Задержка автоперевода (секунды)"
+  },
+  "settingAutoDelayHint": {
+    "message": "Задержка перед переводом новой страницы в режиме «Всегда переводить»."
+  },
+  "settingMaxNodes": {
+    "message": "Максимум текстовых узлов на страницу"
+  },
+  "settingMaxNodesHint": {
+    "message": "0 — значение по умолчанию (8000)."
+  },
+  "settingMaxChunk": {
+    "message": "Максимум символов в одном запросе"
+  },
+  "settingMaxChunkHint": {
+    "message": "0 — значение по умолчанию (3000)."
+  },
+  "settingTestTitle": {
+    "message": "Проверка перевода"
+  },
+  "settingTestBtn": {
+    "message": "Проверить"
+  },
+  "settingTestOk": {
+    "message": "Работает: «Hello» → «{out}»"
+  },
+  "settingTestErr": {
+    "message": "Ошибка: {err}"
+  },
+  "settingOpenExtension": {
+    "message": "Открыть страницу расширения"
+  },
+  "settingLinks": {
+    "message": "GitHub · Релизы · Issues · Изменения"
+  },
+  "settingUnblockAll": {
+    "message": "Разблокировать все"
+  },
+  "settingBlockedCount": {
+    "message": "Заблокировано: {n}"
   }
 }

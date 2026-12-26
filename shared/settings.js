@@ -8,7 +8,14 @@ var KyumiSettings = (function () {
     sourceLang: "auto",
     offerMode: "ask", // "ask" | "always" | "never"
     blockedSites: [], // domains where translation is never offered
-    interfaceLang: "auto" // "auto" | "en" | "ru"
+    interfaceLang: "auto", // "auto" | "en" | "ru"
+    // Behaviour toggles (settings page)
+    showTooltip: true, // hover tooltip with the original text
+    translateSelection: true, // context-menu "translate selection" + bubble
+    autoTranslateDelaySec: 0.35, // delay before translating a fresh page (offerMode "always")
+    // Limits
+    maxNodes: 8000, // max text nodes per pass
+    maxChunkChars: 3000 // max chars per request chunk (long nodes are split)
   };
 
   function get(key) {
@@ -155,7 +162,10 @@ var KyumiSettings = (function () {
     barOffer: ["from", "to"],
     barDone: ["from"],
     barOfferSame: ["to"],
-    siteDetected: ["lang"]
+    siteDetected: ["lang"],
+    settingTestOk: ["out"],
+    settingTestErr: ["err"],
+    settingBlockedCount: ["n"]
   };
 
   // Merge placeholder orders discovered in a locale catalog (names sorted by

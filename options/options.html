@@ -17,13 +17,21 @@
     </header>
 
     <form id="form" autocomplete="off">
+
+      <!-- ============ Перевод ============ -->
       <section class="card">
-        <h2 id="h-behavior"></h2>
+        <h2 id="h-translation"></h2>
         <div class="card-row">
+          <label class="field">
+            <span class="field-label" id="l-source"></span>
+            <select id="sourceLang"></select>
+          </label>
           <label class="field">
             <span class="field-label" id="l-target"></span>
             <select id="targetLang"></select>
           </label>
+        </div>
+        <div class="card-row">
           <label class="field">
             <span class="field-label" id="l-offer"></span>
             <select id="offerMode">
@@ -32,9 +40,40 @@
               <option value="never" id="opt-offer-never"></option>
             </select>
           </label>
+          <label class="field">
+            <span class="field-label" id="l-auto-delay"></span>
+            <input type="number" id="autoTranslateDelaySec" min="0" max="10" step="0.05" inputmode="decimal">
+            <span class="hint" id="auto-delay-hint"></span>
+          </label>
         </div>
       </section>
 
+      <!-- ============ Страницы ============ -->
+      <section class="card">
+        <h2 id="h-pages"></h2>
+        <label class="check">
+          <input type="checkbox" id="showTooltip">
+          <span id="l-show-tooltip"></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="translateSelection">
+          <span id="l-translate-selection"></span>
+        </label>
+        <div class="card-row">
+          <label class="field">
+            <span class="field-label" id="l-max-nodes"></span>
+            <input type="number" id="maxNodes" min="0" max="50000" step="100" inputmode="numeric">
+            <span class="hint" id="max-nodes-hint"></span>
+          </label>
+          <label class="field">
+            <span class="field-label" id="l-max-chunk"></span>
+            <input type="number" id="maxChunkChars" min="0" max="10000" step="100" inputmode="numeric">
+            <span class="hint" id="max-chunk-hint"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ============ Сайты ============ -->
       <section class="card">
         <h2 id="h-blocked"></h2>
         <label class="field">
@@ -43,12 +82,13 @@
           <span class="hint" id="blocked-hint"></span>
         </label>
         <div class="chips" id="blocked-chips"></div>
+        <div class="about-row">
+          <button type="button" class="secondary" id="unblock-all-btn" hidden></button>
+          <span class="hint" id="blocked-count"></span>
+        </div>
       </section>
 
-      <section class="card">
-        <p class="hint" id="shortcuts-hint"></p>
-      </section>
-
+      <!-- ============ Интерфейс ============ -->
       <section class="card">
         <h2 id="h-interface"></h2>
         <label class="field">
@@ -59,6 +99,20 @@
             <option value="en" id="opt-iface-en"></option>
           </select>
         </label>
+        <p class="hint" id="shortcuts-hint"></p>
+      </section>
+
+      <!-- ============ О программе ============ -->
+      <section class="card">
+        <h2 id="h-about"></h2>
+        <div class="about-row">
+          <button type="button" class="secondary" id="test-btn"></button>
+          <span class="hint" id="test-result"></span>
+        </div>
+        <div class="about-row">
+          <button type="button" class="secondary" id="open-ext-btn"></button>
+          <span class="hint" id="about-links"></span>
+        </div>
       </section>
 
       <div class="actions">

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-ff8c1a">
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-ff8c1a">
   <img alt="platform" src="https://img.shields.io/badge/platform-Chromium%20%7C%20Chrome%20%7C%20Helium%20%7C%20Brave%20%7C%20Edge-3d4046">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3d4046">
 </p>
@@ -41,7 +41,7 @@ Helium, Brave, Edge, Vivaldi, Opera.
 
 **Из GitHub Releases (рекомендуется)**
 
-1. Скачай [`kyumi-page-translator-1.0.0.zip`](https://github.com/RenamedProject/kyumi-page-translator/releases/latest/download/kyumi-page-translator-1.0.0.zip) и распакуй в папку.
+1. Скачай [`kyumi-page-translator-1.1.0.zip`](https://github.com/RenamedProject/kyumi-page-translator/releases/latest/download/kyumi-page-translator-1.1.0.zip) и распакуй в папку.
 2. Открой `chrome://extensions` (или `helium://extensions`, `edge://extensions`, `brave://extensions`).
 3. Включи **Режим разработчика** → **Загрузить распакованное** → выбери папку.
 4. Иконка **K** появится на панели.
@@ -76,7 +76,7 @@ node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 
 
 ```
 kyumi-translator/
-├── manifest.json            MV3-манифест (version 1.0.0)
+├── manifest.json            MV3-манифест (version 1.1.0)
 ├── background.js            service worker: API, состояние вкладок, badge, меню, команды
 ├── shared/
 │   ├── util.js              языки, определение языка, hostOf/isBlocked
@@ -99,7 +99,7 @@ kyumi-translator/
 ## Сборка релиза
 
 ```bash
-scripts/pack.sh     # → dist/kyumi-page-translator-1.0.0.zip (только файлы расширения)
+scripts/pack.sh     # → dist/kyumi-page-translator-1.1.0.zip (только файлы расширения)
 ```
 
 ZIP прикрепляется к GitHub Release; после правок обновление ставится кнопкой
