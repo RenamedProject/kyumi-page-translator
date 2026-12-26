@@ -1,0 +1,156 @@
+/* KYUMI Translator — popup styles (variant A: pill, Omarchy).
+   Palette kept from before: wet-asphalt grays + orange #ff8c1a. */
+
+:root {
+  --bg: #1b1e23;
+  --surface: #23262b;
+  --surface2: #2a2e34;
+  --text: #f2f3f5;
+  --muted: #aab0ba;
+  --orange: #ff8c1a;
+  --orange-hover: #ffa23d;
+  --line: rgba(255, 255, 255, 0.10);
+  --line2: rgba(255, 255, 255, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body { width: 320px; }
+
+#popup {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- header ---------- */
+
+.bar { display: flex; align-items: center; gap: 9px; }
+
+.logo {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: block;
+}
+
+.brand .name { font-weight: 700; font-size: 13.5px; }
+.brand .version { color: var(--muted); font-size: 11px; }
+
+/* ---------- site pill ---------- */
+
+.site {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 32px;
+}
+
+.site-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.site-host {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.site-lang {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* ---------- language selects ---------- */
+
+.row { display: flex; align-items: center; gap: 6px; }
+
+select {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.arrow { color: var(--muted); flex: 0 0 auto; }
+
+/* ---------- status ---------- */
+
+.status { color: var(--muted); font-size: 11.5px; }
+.status.ok { color: #9be29b; }
+
+/* ---------- actions ---------- */
+
+.actions { display: flex; gap: 6px; }
+
+button.primary, button.secondary {
+  flex: 1 1 0;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+button.primary { background: var(--orange); color: #1b1e23; font-weight: 700; }
+button.primary:hover { background: var(--orange-hover); }
+button.secondary { background: rgba(255, 255, 255, 0.05); color: #d7dbe2; font-weight: 600; font-size: 12.5px; }
+button.secondary:hover { background: rgba(255, 255, 255, 0.10); color: #ffffff; }
+button:disabled { opacity: 0.55; cursor: default; }
+
+/* ---------- footer link ---------- */
+
+.foot { display: flex; justify-content: flex-end; }
+
+button.link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+button.link:hover { color: var(--text); }

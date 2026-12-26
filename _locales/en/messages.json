@@ -1,0 +1,185 @@
+{
+  "extDescription": {
+    "message": "Automatic page translation with Google and a compact offer bar to translate a page."
+  },
+  "actionTitle": {
+    "message": "KYUMI Page Translator"
+  },
+  "appName": {
+    "message": "KYUMI Page Translator"
+  },
+  "btnTranslate": {
+    "message": "Translate"
+  },
+  "btnRestore": {
+    "message": "Original"
+  },
+  "btnRetry": {
+    "message": "Try again"
+  },
+  "btnSettings": {
+    "message": "Settings"
+  },
+  "btnNever": {
+    "message": "Don't offer on this site"
+  },
+  "btnClose": {
+    "message": "Close"
+  },
+  "barOffer": {
+    "message": "Translate from {from} to {to}?"
+  },
+  "barOfferSame": {
+    "message": "Translate this page to {to}?"
+  },
+  "barTranslating": {
+    "message": "Translating…"
+  },
+  "barDone": {
+    "message": "Translated from {from}"
+  },
+  "barDoneGeneric": {
+    "message": "Page translated"
+  },
+  "barError": {
+    "message": "Translation failed"
+  },
+  "barUnsupported": {
+    "message": "Couldn't detect the page language"
+  },
+  "barRestored": {
+    "message": "Original text restored"
+  },
+  "langAuto": {
+    "message": "Auto detect"
+  },
+  "langUnknown": {
+    "message": "unknown"
+  },
+  "sourceLabel": {
+    "message": "From"
+  },
+  "targetLabel": {
+    "message": "To"
+  },
+  "siteLabel": {
+    "message": "This page"
+  },
+  "siteDetected": {
+    "message": "Detected: {lang}"
+  },
+  "offerMode": {
+    "message": "When to offer translation"
+  },
+  "offerAsk": {
+    "message": "Ask with a bar"
+  },
+  "offerAlways": {
+    "message": "Always translate"
+  },
+  "offerNever": {
+    "message": "Never translate"
+  },
+  "settingBlockedSites": {
+    "message": "Sites where translation is never offered"
+  },
+  "settingBlockedSitesHint": {
+    "message": "One domain per line, for example example.com"
+  },
+  "settingTargetLang": {
+    "message": "Default target language"
+  },
+  "settingOfferMode": {
+    "message": "Default behavior"
+  },
+  "settingInterfaceLang": {
+    "message": "Interface language"
+  },
+  "settingInterfaceLangAuto": {
+    "message": "Follow system"
+  },
+  "settingSave": {
+    "message": "Save"
+  },
+  "settingSaved": {
+    "message": "Saved"
+  },
+  "settingReset": {
+    "message": "Reset to defaults"
+  },
+  "settingResetDone": {
+    "message": "Settings reset"
+  },
+  "optionsTitle": {
+    "message": "KYUMI Page Translator — settings"
+  },
+  "version": {
+    "message": "1.0.0"
+  },
+  "statusIdle": {
+    "message": "This page is not translated"
+  },
+  "statusTranslated": {
+    "message": "This page is translated"
+  },
+  "statusTranslating": {
+    "message": "Translating…"
+  },
+  "errorNoContentScript": {
+    "message": "This page can't be translated (browser-internal page)."
+  },
+  "errorNetwork": {
+    "message": "Network error. Check your connection and try again."
+  },
+  "errorApi": {
+    "message": "The translator service returned an error."
+  },
+  "errorRate": {
+    "message": "Too many requests — try again in a moment."
+  },
+  "menuTranslate": {
+    "message": "Translate page / show original"
+  },
+  "menuNever": {
+    "message": "Don't offer on this site"
+  },
+  "barChooseLang": {
+    "message": "Target language"
+  },
+  "statusProgress": {
+    "message": "Translating… {done}/{total}"
+  },
+  "settingBlockedRemove": {
+    "message": "Remove"
+  },
+  "settingBlockedEmpty": {
+    "message": "No blocked sites"
+  },
+  "settingShortcutsHint": {
+    "message": "Keyboard shortcut: Alt+Shift+T — translate / show original. Context menu: right-click on the page."
+  },
+  "cmdTranslate": {
+    "message": "Translate page / show original"
+  },
+  "cmdTranslateDesc": {
+    "message": "Translate the current page or restore the original text"
+  },
+  "settingsResetSection": {
+    "message": "Reset section"
+  },
+  "barChooseSource": {
+    "message": "Source language"
+  },
+  "menuTranslateSelection": {
+    "message": "Translate selection"
+  },
+  "selError": {
+    "message": "Couldn't translate the selection"
+  },
+  "selNoSelection": {
+    "message": "No text selected"
+  },
+  "menuTranslateSelectionTitle": {
+    "message": "Translate the selected text on the page"
+  }
+}

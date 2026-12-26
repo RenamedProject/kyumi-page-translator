@@ -1,0 +1,160 @@
+/* KYUMI Translator — options page styles (variant A: current structure, pill).
+   Palette kept from before: wet-asphalt grays + orange #ff8c1a. */
+
+:root {
+  --bg: #1b1e23;
+  --card: #23262b;
+  --field: #2a2e34;
+  --text: #f2f3f5;
+  --muted: #aab0ba;
+  --orange: #ff8c1a;
+  --orange-hover: #ffa23d;
+  --line: rgba(255, 255, 255, 0.10);
+  --line2: rgba(255, 255, 255, 0.06);
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 26px 20px 48px;
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+h1 { font-size: 19px; margin: 0; }
+.sub { color: var(--muted); font-size: 12px; }
+
+h2 {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card h2 { margin: 0; }
+
+.card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field:last-child { margin-bottom: 0; }
+.field-label { font-size: 12px; color: var(--muted); }
+
+select, input, textarea {
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  outline: none;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+select:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.hint { font-size: 11.5px; color: var(--muted); }
+.hint.ok { color: #9be29b; }
+.hint.warn { color: #ffcf9b; }
+
+/* ---------- actions ---------- */
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+button.primary, button.secondary {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button.primary { background: var(--orange); color: #1b1e23; font-weight: 700; }
+button.primary:hover { background: var(--orange-hover); }
+button.secondary { background: rgba(255, 255, 255, 0.05); color: #d7dbe2; font-weight: 600; }
+button.secondary:hover { background: rgba(255, 255, 255, 0.10); color: #ffffff; }
+button:disabled { opacity: 0.55; cursor: default; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 6px 4px 12px; border-radius: 999px;
+  background: rgba(255, 140, 26, 0.10); border: 1px solid rgba(255, 140, 26, 0.30);
+  color: #ffcf9b; font-size: 12px;
+}
+.chip-remove {
+  appearance: none; border: 0; cursor: pointer;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: transparent; color: inherit; font-size: 13px; line-height: 1;
+  padding: 0;
+}
+.chip-remove:hover { background: rgba(255, 140, 26, 0.25); }
+
+.saved {
+  margin-top: 10px;
+  text-align: right;
+  color: #9be29b;
+  font-size: 12px;
+  min-height: 16px;
+}

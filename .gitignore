@@ -1,0 +1,19 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# logs and temporary test artifacts
+*.log
+/tmp/
+dist/
+*.zip
+*.crx
+*.pem
+
+# node (tests use only built-ins, but keep it clean if npm is ever used)
+node_modules/
+npm-debug.log*

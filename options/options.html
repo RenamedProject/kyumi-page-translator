@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYUMI Page Translator</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main id="page">
+    <header class="head">
+      <img class="logo" src="icon128.png" alt="" aria-hidden="true">
+      <div>
+        <h1 id="title">KYUMI Page Translator</h1>
+        <div class="sub" id="version"></div>
+      </div>
+    </header>
+
+    <form id="form" autocomplete="off">
+      <section class="card">
+        <h2 id="h-behavior"></h2>
+        <div class="card-row">
+          <label class="field">
+            <span class="field-label" id="l-target"></span>
+            <select id="targetLang"></select>
+          </label>
+          <label class="field">
+            <span class="field-label" id="l-offer"></span>
+            <select id="offerMode">
+              <option value="ask" id="opt-offer-ask"></option>
+              <option value="always" id="opt-offer-always"></option>
+              <option value="never" id="opt-offer-never"></option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 id="h-blocked"></h2>
+        <label class="field">
+          <span class="field-label" id="l-blocked"></span>
+          <textarea id="blockedSites" rows="3" spellcheck="false"></textarea>
+          <span class="hint" id="blocked-hint"></span>
+        </label>
+        <div class="chips" id="blocked-chips"></div>
+      </section>
+
+      <section class="card">
+        <p class="hint" id="shortcuts-hint"></p>
+      </section>
+
+      <section class="card">
+        <h2 id="h-interface"></h2>
+        <label class="field">
+          <span class="field-label" id="l-interface-lang"></span>
+          <select id="interfaceLang">
+            <option value="auto" id="opt-iface-auto"></option>
+            <option value="ru" id="opt-iface-ru"></option>
+            <option value="en" id="opt-iface-en"></option>
+          </select>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="reset-btn"></button>
+        <button type="submit" class="primary" id="save-btn"></button>
+      </div>
+      <div class="saved" id="saved" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/langs.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

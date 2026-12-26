@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYUMI Page Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="popup">
+    <header class="bar">
+      <img class="logo" src="icon128.png" alt="" aria-hidden="true">
+      <div class="brand">
+        <div class="name">KYUMI Page Translator</div>
+        <div class="version" id="version"></div>
+      </div>
+    </header>
+
+    <section class="site" id="site-section">
+      <span class="site-dot" aria-hidden="true"></span>
+      <span class="site-host" id="site-host"></span>
+      <span class="site-lang" id="site-lang"></span>
+    </section>
+
+    <div class="row">
+      <select id="source-lang" aria-label="source language"></select>
+      <span class="arrow" aria-hidden="true">→</span>
+      <select id="target-lang" aria-label="target language"></select>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="translate-btn"></button>
+      <button type="button" class="secondary" id="restore-btn"></button>
+    </div>
+
+    <footer class="foot">
+      <button type="button" class="link" id="options-btn"></button>
+    </footer>
+  </main>
+  <script src="../shared/util.js"></script>
+  <script src="../shared/langs.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "KYUMI Page Translator",
+  "short_name": "KYUMI Page Translator",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-translate": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Перевести страницу / вернуть оригинал"
+    }
+  },
+  "permissions": ["storage", "activeTab", "tabs", "contextMenus"],
+  "host_permissions": [
+    "https://translate.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://chromewebstore.google.com/*",
+        "*://chrome.google.com/webstore/*",
+        "*://addons.mozilla.org/*",
+        "*://microsoftedge.microsoft.com/addons/*"
+      ],
+      "js": ["shared/util.js", "shared/langs.js", "shared/settings.js", "content/dom.js", "content/widget.js", "content/selection.js", "content/tooltip.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "extDescription": {
+    "message": "Автоматический перевод страниц через Google и компактная плашка с предложением перевести."
+  },
+  "actionTitle": {
+    "message": "KYUMI Page Translator"
+  },
+  "appName": {
+    "message": "KYUMI Page Translator"
+  },
+  "btnTranslate": {
+    "message": "Перевести страницу"
+  },
+  "btnRestore": {
+    "message": "Оригинал"
+  },
+  "btnRetry": {
+    "message": "Повторить"
+  },
+  "btnSettings": {
+    "message": "Настройки"
+  },
+  "btnNever": {
+    "message": "Не предлагать на этом сайте"
+  },
+  "btnClose": {
+    "message": "Закрыть"
+  },
+  "barOffer": {
+    "message": "Перевести с {from} на {to}?"
+  },
+  "barOfferSame": {
+    "message": "Перевести страницу на {to}?"
+  },
+  "barTranslating": {
+    "message": "Переводим…"
+  },
+  "barDone": {
+    "message": "Переведено с {from}"
+  },
+  "barDoneGeneric": {
+    "message": "Страница переведена"
+  },
+  "barError": {
+    "message": "Не удалось перевести"
+  },
+  "barUnsupported": {
+    "message": "Не удалось определить язык страницы"
+  },
+  "barRestored": {
+    "message": "Оригинальный текст восстановлен"
+  },
+  "langAuto": {
+    "message": "Определять автоматически"
+  },
+  "langUnknown": {
+    "message": "неизвестный"
+  },
+  "sourceLabel": {
+    "message": "С языка"
+  },
+  "targetLabel": {
+    "message": "На язык"
+  },
+  "siteLabel": {
+    "message": "Эта страница"
+  },
+  "siteDetected": {
+    "message": "Определён язык: {lang}"
+  },
+  "offerMode": {
+    "message": "Когда предлагать перевод"
+  },
+  "offerAsk": {
+    "message": "Спрашивать плашкой"
+  },
+  "offerAlways": {
+    "message": "Всегда переводить"
+  },
+  "offerNever": {
+    "message": "Никогда не переводить"
+  },
+  "settingBlockedSites": {
+    "message": "Сайты, где перевод не предлагается"
+  },
+  "settingBlockedSitesHint": {
+    "message": "По одному домену в строке, например example.com"
+  },
+  "settingTargetLang": {
+    "message": "Язык перевода по умолчанию"
+  },
+  "settingOfferMode": {
+    "message": "Поведение по умолчанию"
+  },
+  "settingInterfaceLang": {
+    "message": "Язык интерфейса"
+  },
+  "settingInterfaceLangAuto": {
+    "message": "Как в системе"
+  },
+  "settingSave": {
+    "message": "Сохранить"
+  },
+  "settingSaved": {
+    "message": "Сохранено"
+  },
+  "settingReset": {
+    "message": "Сбросить настройки"
+  },
+  "settingResetDone": {
+    "message": "Настройки сброшены"
+  },
+  "optionsTitle": {
+    "message": "KYUMI Page Translator — настройки"
+  },
+  "version": {
+    "message": "1.0.0"
+  },
+  "statusIdle": {
+    "message": "Страница не переведена"
+  },
+  "statusTranslated": {
+    "message": "Страница переведена"
+  },
+  "statusTranslating": {
+    "message": "Переводим…"
+  },
+  "errorNoContentScript": {
+    "message": "Эту страницу перевести нельзя (внутренняя страница браузера)."
+  },
+  "errorNetwork": {
+    "message": "Ошибка сети. Проверьте подключение и повторите."
+  },
+  "errorApi": {
+    "message": "Сервис перевода вернул ошибку."
+  },
+  "errorRate": {
+    "message": "Слишком много запросов — попробуйте чуть позже."
+  },
+  "menuTranslate": {
+    "message": "Перевести страницу / оригинал"
+  },
+  "menuNever": {
+    "message": "Не предлагать на этом сайте"
+  },
+  "barChooseLang": {
+    "message": "Язык перевода"
+  },
+  "statusProgress": {
+    "message": "Переводим… {done}/{total}"
+  },
+  "settingBlockedRemove": {
+    "message": "Удалить"
+  },
+  "settingBlockedEmpty": {
+    "message": "Заблокированных сайтов нет"
+  },
+  "settingShortcutsHint": {
+    "message": "Горячая клавиша: Alt+Shift+T — перевести / оригинал. Контекстное меню: правый клик на странице."
+  },
+  "cmdTranslate": {
+    "message": "Перевести страницу / оригинал"
+  },
+  "cmdTranslateDesc": {
+    "message": "Перевести открытую страницу или вернуть оригинальный текст"
+  },
+  "settingsResetSection": {
+    "message": "Сбросить секцию"
+  },
+  "barChooseSource": {
+    "message": "Язык оригинала"
+  },
+  "menuTranslateSelection": {
+    "message": "Перевести выделенное"
+  },
+  "selError": {
+    "message": "Не удалось перевести выделенное"
+  },
+  "selNoSelection": {
+    "message": "Текст не выделен"
+  },
+  "menuTranslateSelectionTitle": {
+    "message": "Перевести выделенный текст на странице"
+  }
+}
