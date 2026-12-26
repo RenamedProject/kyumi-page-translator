@@ -109,6 +109,17 @@ kyumi-translator/
   - опции сохраняются в `chrome.storage.sync`, интерфейс переключается ru/en;
   - popup открывается, показывает статус, языки и кнопки перевода.
 
+## Сборка ZIP для GitHub Releases
+
+```bash
+scripts/pack.sh                 # -> dist/kyumi-page-translator-<version>.zip
+```
+
+В архиве только файлы расширения (`manifest.json` в корне, без `tests/`, `docs/`,
+`.git`). Именно такой zip прикрепляется к GitHub Release: пользователь
+скачивает, распаковывает в папку и загружает как распакованное расширение
+(`chrome://extensions` → «Загрузить распакованное» / «Обновить»).
+
 ## Документация
 
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — как ускорялся перевод (батчи, кэш, ретраи, вторая волна) и заметки по отладке в Helium 0.23.
