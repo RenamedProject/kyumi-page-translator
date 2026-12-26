@@ -1,0 +1,305 @@
+{
+  "extDescription": {
+    "message": "Automatische Seitenübersetzung mit Google und einer kompakten Leiste, die eine Übersetzung anbietet."
+  },
+  "actionTitle": {
+    "message": "KYUMI Page Translator"
+  },
+  "appName": {
+    "message": "KYUMI Page Translator"
+  },
+  "btnTranslate": {
+    "message": "Seite übersetzen"
+  },
+  "btnRestore": {
+    "message": "Original"
+  },
+  "btnRetry": {
+    "message": "Erneut versuchen"
+  },
+  "btnSettings": {
+    "message": "Einstellungen"
+  },
+  "btnNever": {
+    "message": "Auf dieser Website nicht anbieten"
+  },
+  "btnClose": {
+    "message": "Schließen"
+  },
+  "barOffer": {
+    "message": "Von {from} nach {to} übersetzen?"
+  },
+  "barOfferSame": {
+    "message": "Diese Seite nach {to} übersetzen?"
+  },
+  "barTranslating": {
+    "message": "Übersetze…"
+  },
+  "barDone": {
+    "message": "Aus {from} übersetzt"
+  },
+  "barDoneGeneric": {
+    "message": "Seite übersetzt"
+  },
+  "barError": {
+    "message": "Übersetzung fehlgeschlagen"
+  },
+  "barUnsupported": {
+    "message": "Seitensprache konnte nicht erkannt werden"
+  },
+  "barRestored": {
+    "message": "Originaltext wiederhergestellt"
+  },
+  "langAuto": {
+    "message": "Automatisch erkennen"
+  },
+  "langUnknown": {
+    "message": "unbekannt"
+  },
+  "sourceLabel": {
+    "message": "Von"
+  },
+  "targetLabel": {
+    "message": "Nach"
+  },
+  "siteLabel": {
+    "message": "Diese Seite"
+  },
+  "siteDetected": {
+    "message": "Erkannt: {lang}"
+  },
+  "offerMode": {
+    "message": "Wann Übersetzung anbieten"
+  },
+  "offerAsk": {
+    "message": "Mit Leiste fragen"
+  },
+  "offerAlways": {
+    "message": "Immer übersetzen"
+  },
+  "offerNever": {
+    "message": "Nie übersetzen"
+  },
+  "settingBlockedSites": {
+    "message": "Websites, auf denen nie übersetzt wird"
+  },
+  "settingBlockedSitesHint": {
+    "message": "Eine Domain pro Zeile, z. B. example.com. Eine Domain gilt auch für ihre Subdomains (a.example.com); *.example.com funktioniert ebenfalls."
+  },
+  "settingTargetLang": {
+    "message": "Standard-Zielsprache"
+  },
+  "settingOfferMode": {
+    "message": "Standardverhalten"
+  },
+  "settingInterfaceLang": {
+    "message": "Oberflächensprache"
+  },
+  "settingInterfaceLangAuto": {
+    "message": "System folgen"
+  },
+  "settingSave": {
+    "message": "Speichern"
+  },
+  "settingSaved": {
+    "message": "Gespeichert"
+  },
+  "settingReset": {
+    "message": "Auf Standard zurücksetzen"
+  },
+  "settingResetDone": {
+    "message": "Einstellungen zurückgesetzt"
+  },
+  "optionsTitle": {
+    "message": "KYUMI Page Translator — Einstellungen"
+  },
+  "version": {
+    "message": "1.2.0"
+  },
+  "statusIdle": {
+    "message": "Diese Seite ist nicht übersetzt"
+  },
+  "statusTranslated": {
+    "message": "Diese Seite ist übersetzt"
+  },
+  "statusTranslating": {
+    "message": "Übersetze…"
+  },
+  "errorNoContentScript": {
+    "message": "Diese Seite kann nicht übersetzt werden (browserinterne Seite)."
+  },
+  "errorNetwork": {
+    "message": "Netzwerkfehler. Verbindung prüfen und erneut versuchen."
+  },
+  "errorApi": {
+    "message": "Der Übersetzungsdienst hat einen Fehler gemeldet."
+  },
+  "errorRate": {
+    "message": "Zu viele Anfragen — bitte gleich noch einmal versuchen."
+  },
+  "menuTranslate": {
+    "message": "Seite übersetzen / Original anzeigen"
+  },
+  "menuNever": {
+    "message": "Auf dieser Website nicht anbieten"
+  },
+  "barChooseLang": {
+    "message": "Zielsprache"
+  },
+  "statusProgress": {
+    "message": "Übersetze… {done}/{total}"
+  },
+  "settingBlockedRemove": {
+    "message": "Entfernen"
+  },
+  "settingBlockedEmpty": {
+    "message": "Keine blockierten Websites"
+  },
+  "settingShortcutsHint": {
+    "message": "Tastenkürzel: Alt+Shift+T — übersetzen / Original. Die Schaltfläche unten öffnet die Tastenkürzel-Einstellungen des Browsers."
+  },
+  "cmdTranslate": {
+    "message": "Seite übersetzen / Original anzeigen"
+  },
+  "cmdTranslateDesc": {
+    "message": "Die aktuelle Seite übersetzen oder den Originaltext wiederherstellen"
+  },
+  "settingsResetSection": {
+    "message": "Abschnitt zurücksetzen"
+  },
+  "barChooseSource": {
+    "message": "Ausgangssprache"
+  },
+  "menuTranslateSelection": {
+    "message": "Auswahl übersetzen"
+  },
+  "selError": {
+    "message": "Auswahl konnte nicht übersetzt werden"
+  },
+  "selNoSelection": {
+    "message": "Kein Text ausgewählt"
+  },
+  "menuTranslateSelectionTitle": {
+    "message": "Den ausgewählten Text auf der Seite übersetzen"
+  },
+  "sectionTranslation": {
+    "message": "Übersetzung"
+  },
+  "sectionPages": {
+    "message": "Seiten"
+  },
+  "sectionInterface": {
+    "message": "Oberfläche"
+  },
+  "sectionAbout": {
+    "message": "Über"
+  },
+  "settingSourceLang": {
+    "message": "Standard-Ausgangssprache"
+  },
+  "settingShowTooltip": {
+    "message": "Original beim Überfahren anzeigen (Tooltip)"
+  },
+  "settingTranslateSelection": {
+    "message": "Ausgewählten Text übersetzen (Kontextmenü)"
+  },
+  "settingAutoDelay": {
+    "message": "Verzögerung der Auto-Übersetzung (Sekunden)"
+  },
+  "settingAutoDelayHint": {
+    "message": "Verzögerung vor dem Übersetzen einer neuen Seite im Modus „Immer übersetzen“."
+  },
+  "settingMaxNodes": {
+    "message": "Max. Textknoten pro Seite"
+  },
+  "settingMaxNodesHint": {
+    "message": "0 — Standard verwenden (8000)."
+  },
+  "settingMaxChunk": {
+    "message": "Max. Zeichen pro Anfrageblock"
+  },
+  "settingMaxChunkHint": {
+    "message": "0 — Standard verwenden (3000)."
+  },
+  "settingTestTitle": {
+    "message": "Übersetzung testen"
+  },
+  "settingTestBtn": {
+    "message": "Testen"
+  },
+  "settingTestOk": {
+    "message": "Funktioniert: „Hello“ → „{out}“"
+  },
+  "settingTestErr": {
+    "message": "Fehler: {err}"
+  },
+  "settingOpenExtension": {
+    "message": "Erweiterungsseite öffnen"
+  },
+  "settingLinks": {
+    "message": "GitHub · Releases · Issues · Änderungsprotokoll"
+  },
+  "settingUnblockAll": {
+    "message": "Alle entsperren"
+  },
+  "settingBlockedCount": {
+    "message": "Blockiert: {n}"
+  },
+  "siteMode": {
+    "message": "Verhalten auf Websites"
+  },
+  "siteModeAsk": {
+    "message": "Jedes Mal fragen"
+  },
+  "siteModeOnce": {
+    "message": "Einmal pro Sitzung fragen"
+  },
+  "siteModeNever": {
+    "message": "Nicht anbieten"
+  },
+  "settingSiteModeHint": {
+    "message": "Wie sich die Leiste auf einer Website verhält. Blockierte Websites werden immer übersprungen."
+  },
+  "settingTranslateAttributes": {
+    "message": "Attribute übersetzen (title, alt, placeholder, aria-label)"
+  },
+  "cardOriginal": {
+    "message": "Original"
+  },
+  "cardTranslation": {
+    "message": "Übersetzung"
+  },
+  "btnCopy": {
+    "message": "Kopieren"
+  },
+  "btnCopied": {
+    "message": "Kopiert"
+  },
+  "btnAskAgain": {
+    "message": "Auf dieser Website erneut fragen"
+  },
+  "statusBlocked": {
+    "message": "Übersetzung für diese Website ist deaktiviert"
+  },
+  "btnUnblockSite": {
+    "message": "Auf dieser Website erlauben"
+  },
+  "btnTranslateSelection": {
+    "message": "Auswahl übersetzen"
+  },
+  "btnShowOriginal": {
+    "message": "Original anzeigen"
+  },
+  "settingShortcutBtn": {
+    "message": "Tastenkürzel ändern"
+  },
+  "settingShortcutHint": {
+    "message": "Öffnet die Tastenkürzel-Seite des Browsers (chrome://extensions/shortcuts)."
+  },
+  "settingInterfaceLangNote": {
+    "message": "Oberflächensprachen: English, Русский, Deutsch, Українська. „System folgen“ übernimmt die Browsersprache."
+  },
+  "cardTitle": {
+    "message": "Original und Übersetzung"
+  }
+}

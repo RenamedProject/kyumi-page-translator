@@ -84,7 +84,7 @@
     "message": "Sites where translation is never offered"
   },
   "settingBlockedSitesHint": {
-    "message": "One domain per line, for example example.com"
+    "message": "One domain per line, for example example.com. A domain also covers its subdomains (a.example.com); *.example.com works too."
   },
   "settingTargetLang": {
     "message": "Default target language"
@@ -114,7 +114,7 @@
     "message": "KYUMI Page Translator — settings"
   },
   "version": {
-    "message": "1.1.0"
+    "message": "1.2.0"
   },
   "statusIdle": {
     "message": "This page is not translated"
@@ -156,7 +156,7 @@
     "message": "No blocked sites"
   },
   "settingShortcutsHint": {
-    "message": "Keyboard shortcut: Alt+Shift+T — translate / show original. Context menu: right-click on the page."
+    "message": "Keyboard shortcut: Alt+Shift+T — translate / show original. The button below opens the browser's shortcut settings."
   },
   "cmdTranslate": {
     "message": "Translate page / show original"
@@ -244,5 +244,62 @@
   },
   "settingBlockedCount": {
     "message": "Blocked: {n}"
+  },
+  "siteMode": {
+    "message": "Behavior on sites"
+  },
+  "siteModeAsk": {
+    "message": "Ask every time"
+  },
+  "siteModeOnce": {
+    "message": "Ask once per session"
+  },
+  "siteModeNever": {
+    "message": "Never offer"
+  },
+  "settingSiteModeHint": {
+    "message": "What the bar does on a site. Blocked sites are always skipped."
+  },
+  "settingTranslateAttributes": {
+    "message": "Translate attributes (title, alt, placeholder, aria-label)"
+  },
+  "cardOriginal": {
+    "message": "Original"
+  },
+  "cardTranslation": {
+    "message": "Translation"
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "btnCopied": {
+    "message": "Copied"
+  },
+  "btnAskAgain": {
+    "message": "Ask again on this site"
+  },
+  "statusBlocked": {
+    "message": "Translation is off for this site"
+  },
+  "btnUnblockSite": {
+    "message": "Allow on this site"
+  },
+  "btnTranslateSelection": {
+    "message": "Translate selection"
+  },
+  "btnShowOriginal": {
+    "message": "Show original"
+  },
+  "settingShortcutBtn": {
+    "message": "Change shortcut"
+  },
+  "settingShortcutHint": {
+    "message": "Opens the browser's shortcut page (chrome://extensions/shortcuts)."
+  },
+  "settingInterfaceLangNote": {
+    "message": "Interface languages: English, Русский, Deutsch, Українська. \"Follow system\" picks the browser language."
+  },
+  "cardTitle": {
+    "message": "Original and translation"
   }
 }

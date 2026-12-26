@@ -143,10 +143,30 @@
     }
   }
 
+  // Normalize a blocked-sites entry: trim, lowercase, drop the scheme / path /
+  // port and a leading "*." or "." wildcard. "https://*.Example.com/x" ->
+  // "example.com".
+  function normalizeSite(site) {
+    var s = String(site || "").trim().toLowerCase();
+    if (!s) return "";
+    s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//, ""); // scheme
+    s = s.split(/[/?#]/)[0]; // path / query / hash
+    s = s.replace(/^[^@]*@/, ""); // userinfo
+    s = s.split(":")[0]; // port
+    s = s.replace(/^\*?\.+/, ""); // *.example.com / .example.com -> example.com
+    s = s.replace(/^www\./, ""); // www.example.com -> example.com
+    s = s.replace(/\.+$/, "");
+    return s;
+  }
+
+  // A blocked entry always covers the domain itself and its subdomains (and the
+  // UI says so), so "example.com" and "*.example.com" behave the same; the
+  // wildcard is accepted for explicitness.
   function isBlocked(host, blockedSites) {
     if (!host || !blockedSites || !blockedSites.length) return false;
+    host = String(host).toLowerCase().replace(/^www\./, "");
     for (var i = 0; i < blockedSites.length; i++) {
-      var b = String(blockedSites[i] || "").trim().toLowerCase().replace(/^www\./, "");
+      var b = normalizeSite(blockedSites[i]).replace(/^www\./, "");
       if (!b) continue;
       if (host === b || host.endsWith("." + b)) return true;
     }
@@ -163,6 +183,7 @@
     isSupportedLang: isSupportedLang,
     guessLang: guessLang,
     hostOf: hostOf,
+    normalizeSite: normalizeSite,
     isBlocked: isBlocked
   };
 })(typeof self !== "undefined" ? self : this);

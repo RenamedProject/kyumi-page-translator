@@ -46,6 +46,17 @@
             <span class="hint" id="auto-delay-hint"></span>
           </label>
         </div>
+        <div class="card-row">
+          <label class="field">
+            <span class="field-label" id="l-site-mode"></span>
+            <select id="siteMode">
+              <option value="ask" id="opt-site-ask"></option>
+              <option value="once" id="opt-site-once"></option>
+              <option value="never" id="opt-site-never"></option>
+            </select>
+            <span class="hint" id="site-mode-hint"></span>
+          </label>
+        </div>
       </section>
 
       <!-- ============ Страницы ============ -->
@@ -58,6 +69,10 @@
         <label class="check">
           <input type="checkbox" id="translateSelection">
           <span id="l-translate-selection"></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="translateAttributes">
+          <span id="l-translate-attributes"></span>
         </label>
         <div class="card-row">
           <label class="field">
@@ -97,9 +112,15 @@
             <option value="auto" id="opt-iface-auto"></option>
             <option value="ru" id="opt-iface-ru"></option>
             <option value="en" id="opt-iface-en"></option>
+            <option value="de" id="opt-iface-de"></option>
+            <option value="uk" id="opt-iface-uk"></option>
           </select>
+          <span class="hint" id="interface-lang-note"></span>
         </label>
-        <p class="hint" id="shortcuts-hint"></p>
+        <div class="about-row">
+          <button type="button" class="secondary" id="shortcuts-btn"></button>
+          <span class="hint" id="shortcuts-hint"></span>
+        </div>
       </section>
 
       <!-- ============ О программе ============ -->

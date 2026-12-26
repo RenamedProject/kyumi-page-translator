@@ -71,5 +71,16 @@ test("hostOf strips www and isBlocked matches subdomains", () => {
   assert.strictEqual(U.isBlocked("notexample.com", ["example.com"]), false);
 });
 
+test("isBlocked accepts *.domain, scheme, path, port and www", () => {
+  assert.strictEqual(U.normalizeSite("*.Example.com"), "example.com");
+  assert.strictEqual(U.normalizeSite("https://www.example.com/path?q=1"), "example.com");
+  assert.strictEqual(U.normalizeSite(".example.com:8080"), "example.com");
+  assert.strictEqual(U.normalizeSite("  "), "");
+  assert.strictEqual(U.isBlocked("a.example.com", ["*.example.com"]), true);
+  assert.strictEqual(U.isBlocked("example.com", ["*.example.com"]), true);
+  assert.strictEqual(U.isBlocked("sub.example.com", ["https://www.example.com/x"]), true);
+  assert.strictEqual(U.isBlocked("example.org", ["example.com"]), false);
+});
+
 if (process.exitCode) console.error("\n" + passed + " passed, some failed");
 else console.log("\n" + passed + " passed");

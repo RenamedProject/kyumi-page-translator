@@ -1,6 +1,9 @@
 // KYUMI Page Translator — hover tooltip with the original text.
 // When the page is translated and the pointer enters a translated element, a
 // small tooltip shows the node's original text (anchored above the element).
+// Clicking the tooltip opens a "dictionary" card: original + current
+// translation + a "copy" button (click on the tooltip itself, or on the
+// translated paragraph while the tooltip is visible).
 
 var KyumiTooltip = (function () {
   "use strict";
@@ -24,10 +27,17 @@ var KyumiTooltip = (function () {
     return null;
   }
 
-  // deps: { originalByNode, isActive(), ensureWidget() -> widget, getWidget() }
+  // deps: {
+  //   originalByNode, isActive(),
+  //   ensureWidget() -> widget, getWidget(),
+  //   sendRuntime(msg) -> Promise,
+  //   t(key, subs), targetLang(), effectiveSource(),
+  //   translateCard(text) -> handled by deps (selection bubble uses it)
+  // }
   function create(deps) {
     var hoverNode = null;
     var tipTimer = null;
+    var tipNode = null; // node currently described by the visible tooltip
 
     function onMouseOver(ev) {
       if (!deps.isActive()) return;
@@ -47,7 +57,12 @@ var KyumiTooltip = (function () {
         tipTimer = null;
         if (hoverNode !== t) return;
         var w = deps.ensureWidget();
-        if (w && w.showTip) w.showTip(original, t);
+        if (w && w.showTip) {
+          // The tooltip gets the original; the "card" opened by a click needs
+          // the node to read its current (translated) text.
+          w.showTip(original, t);
+          tipNode = { node: node, el: t, original: original };
+        }
       }, 250);
     }
 
@@ -60,12 +75,31 @@ var KyumiTooltip = (function () {
         if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
         var w = deps.getWidget();
         if (w && w.hideTip) w.hideTip();
+        tipNode = null;
       }
+    }
+
+    // Click on a translated paragraph (not a link/button inside it): open the
+    // dictionary card with the original, the translation and "copy".
+    function onPageClick(ev) {
+      if (!deps.isActive()) return;
+      var t = ev.target;
+      if (!t || t.nodeType !== 1) return;
+      // Only the element the tooltip is currently anchored on (or a child of
+      // it) opens the card: a stray click elsewhere is a normal click.
+      if (!tipNode || !tipNode.el || !(tipNode.el === t || tipNode.el.contains(t))) return;
+      if (t.closest && t.closest("a,button,input,textarea,select,label,[contenteditable],.kyumi-bar")) return;
+      var w = deps.ensureWidget();
+      if (!w || !w.showCard) return;
+      var original = tipNode.original;
+      var current = tipNode.node.kind === "attr" ? tipNode.node.nodeValue : (tipNode.node.nodeValue || "");
+      w.showCard({ original: original, translation: current, canCopy: true });
     }
 
     if (typeof document !== "undefined" && document.addEventListener) {
       document.addEventListener("mouseover", onMouseOver, true);
       document.addEventListener("mouseout", onMouseOut, true);
+      document.addEventListener("click", onPageClick, true);
       window.addEventListener("scroll", function () {
         var w = deps.getWidget();
         if (w && w.hideTip) w.hideTip();

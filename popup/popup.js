@@ -10,7 +10,7 @@
   var t = function (key) { return key; };
   var settings = S.defaults();
   var tabId = null;
-  var status = { ok: false, active: false, busy: false, pageLang: "", host: "" };
+  var status = { ok: false, active: false, busy: false, pageLang: "", host: "", blocked: false, siteMode: "ask", offeredThisSession: false };
   var renderedLocale = "";
   var pollTimer = null;
 
@@ -75,8 +75,10 @@
     $("version").textContent = t("version");
     $("translate-btn").textContent = t("btnTranslate");
     $("restore-btn").textContent = t("btnRestore");
+    $("selection-btn").textContent = t("btnTranslateSelection");
+    $("original-btn").textContent = t("btnShowOriginal");
     $("options-btn").textContent = t("btnSettings");
-
+    if ($("notice-btn")) $("notice-btn").textContent = t("btnAskAgain");
   }
 
   function renderSite() {
@@ -101,11 +103,37 @@
       }
     }
     else if (status.active) el.textContent = t("statusTranslated");
+    else if (status.blocked) el.textContent = t("statusBlocked");
     else el.textContent = t("statusIdle");
     el.classList.toggle("ok", status.ok && status.active && !status.busy);
 
     $("translate-btn").disabled = !status.ok || !!status.busy;
     $("restore-btn").disabled = !status.ok || !!status.busy || !status.active;
+    // "Translate selection" works even on a not-yet-translated page (any page
+    // with a content script); it needs a content script and a live tab.
+    $("selection-btn").disabled = !status.ok || !!status.busy;
+    // "Show original" is a page-wide restore: only meaningful while translated.
+    $("original-btn").disabled = !status.ok || !!status.active || !!status.busy;
+
+    // Notice row: blocked site -> "Allow on this site"; siteMode "once" and the
+    // offer was already shown this session -> "Ask again".
+    var notice = $("notice");
+    if (notice) {
+      if (status.ok && status.blocked) {
+        notice.hidden = false;
+        $("notice-text").textContent = t("statusBlocked");
+        $("notice-btn").textContent = t("btnUnblockSite");
+        $("notice-btn").dataset.action = "unblock";
+      } else if (status.ok && status.siteMode === "once" && status.offeredThisSession) {
+        notice.hidden = false;
+        $("notice-text").textContent = t("statusIdle");
+        $("notice-btn").textContent = t("btnAskAgain");
+        $("notice-btn").dataset.action = "askAgain";
+      } else {
+        notice.hidden = true;
+        $("notice-btn").dataset.action = "";
+      }
+    }
   }
 
   function render() {
@@ -160,6 +188,9 @@
           status.progress = resp.progress || null;
           status.pageLang = resp.pageLang || status.pageLang;
           status.host = resp.host || status.host;
+          status.blocked = !!resp.blocked;
+          status.siteMode = resp.siteMode || status.siteMode;
+          status.offeredThisSession = !!resp.offeredThisSession;
         } else {
           status.busy = false;
         }
@@ -178,7 +209,10 @@
           busy: !!resp.busy,
           progress: resp.progress || null,
           pageLang: resp.pageLang || "",
-          host: resp.host || ""
+          host: resp.host || "",
+          blocked: !!resp.blocked,
+          siteMode: resp.siteMode || "ask",
+          offeredThisSession: !!resp.offeredThisSession
         };
       } else {
         status = { ok: false, active: false, busy: false, pageLang: "", host: "" };
@@ -241,6 +275,33 @@
           refreshStatus().then(renderStatus);
         }, 200);
       });
+    });
+
+    $("selection-btn").addEventListener("click", function () {
+      // "Перевести выделенное" from the popup: the content script reads its
+      // own selection (same path as the context-menu item) and shows a bubble.
+      send({ type: "translateSelection" }).then(function () { window.close(); });
+    });
+
+    $("original-btn").addEventListener("click", function () {
+      stopPolling();
+      send({ type: "restorePage" }).then(function () {
+        setTimeout(function () { refreshStatus().then(renderStatus); }, 200);
+      });
+    });
+
+    $("notice-btn").addEventListener("click", function () {
+      var action = $("notice-btn").dataset.action;
+      if (action === "unblock") {
+        send({ type: "unblockSite", host: status.host }).then(function () {
+          refreshStatus().then(renderStatus);
+        });
+      } else if (action === "askAgain") {
+        send({ type: "askAgain" }).then(function () {
+          refreshStatus().then(renderStatus);
+          window.close();
+        });
+      }
     });
 
     $("options-btn").addEventListener("click", openOptions);

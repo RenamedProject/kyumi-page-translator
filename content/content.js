@@ -75,6 +75,11 @@
   var observer = null;
   var observedRoot = null;
   var offerBlockedForPage = false;
+  // siteMode "once": the offer is shown at most once per browser session for
+  // this host. The host is remembered in chrome.storage.session (in-memory,
+  // cleared when the browser exits), so opening the site again in the same
+  // session does not nag; "Спросить снова" in the popup clears the entry.
+  var offeredThisSession = false;
   var pendingObserver = false;
 
   // Nodes the extension has already translated (persistent WeakSets instead of
@@ -193,12 +198,73 @@
     return U.hostOf(location.href);
   }
 
+  var SESSION_KEY = "kyumiOfferedSites"; // chrome.storage.session: host -> true
+  var sessionHosts = null; // cached Set for this content-script instance
+
+  // Always re-read from chrome.storage.session: a previous page may have
+  // written the mark just as this page was starting to load.
+  function loadSessionHosts() {
+    return new Promise(function (resolve) {
+      try {
+        if (chrome.storage.session) {
+          chrome.storage.session.get([SESSION_KEY], function (res) {
+            if (chrome.runtime.lastError) { sessionHosts = new Set(); resolve(sessionHosts); return; }
+            var list = (res && res[SESSION_KEY]) || [];
+            sessionHosts = new Set(Array.isArray(list) ? list : []);
+            resolve(sessionHosts);
+          });
+          return;
+        }
+      } catch (e) { /* storage.session unavailable */ }
+      sessionHosts = new Set();
+      resolve(sessionHosts);
+    });
+  }
+
+  function markOfferedThisSession() {
+    if (settings.siteMode !== "once") return;
+    offeredThisSession = true;
+    var h = host();
+    if (!h) return;
+    loadSessionHosts().then(function (set) {
+      if (set.has(h)) return;
+      set.add(h);
+      try {
+        if (chrome.storage.session) {
+          var done = function () { void chrome.runtime.lastError; };
+          var p = chrome.storage.session.set({ [SESSION_KEY]: Array.from(set) }, done);
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+      } catch (e) { /* ignore */ }
+    });
+  }
+
+  // Same check without writing: was this host already offered this session?
+  function wasOfferedThisSession() {
+    return loadSessionHosts().then(function (set) { return set.has(host()); });
+  }
+
+  // Cleared from the popup ("Спросить снова") and on siteMode/blocklist change
+  // in a way that brings the offer back.
+  function clearSessionHost(hostname) {
+    return loadSessionHosts().then(function (set) {
+      if (hostname) set.delete(hostname); else set.clear();
+      offeredThisSession = false;
+      try {
+        if (chrome.storage.session) chrome.storage.session.set({ [SESSION_KEY]: Array.from(set) });
+      } catch (e) { /* ignore */ }
+      return true;
+    });
+  }
+
   function shouldOffer() {
     if (offerBlockedForPage) return false;
     if (settings.offerMode === "never") return false;
+    if (settings.siteMode === "never") return false;
     var h = host();
     if (U.isBlocked(h, settings.blockedSites)) return false;
     if (session.active || session.busy) return false;
+    if (settings.siteMode === "once" && offeredThisSession) return false;
     var pageLang = detectPageLang();
     if (!pageLang) return false;
     if (pageLang === targetLang()) return false;
@@ -215,6 +281,7 @@
   }
 
   function showOffer() {
+    if (settings.siteMode === "once" && !offeredThisSession) markOfferedThisSession();
     var pageLang = detectPageLang();
     var to = targetLang();
     var from = effectiveSource();
@@ -295,8 +362,17 @@
     return n > 0 ? Math.min(10000, Math.floor(n)) : D.MAX_CHUNK;
   }
 
+  function widgetLabels() {
+    return {
+      labelOriginal: t("cardOriginal"),
+      labelTranslation: t("cardTranslation"),
+      labelCopy: t("btnCopy"),
+      labelCopied: t("btnCopied")
+    };
+  }
+
   function ensureWidget() {
-    if (!widget) widget = W.create();
+    if (!widget) widget = W.create(widgetLabels());
     return widget;
   }
 
@@ -398,7 +474,7 @@
     session.to = to;
     session.progress = { done: 0, total: 0 };
 
-    if (!widget) widget = W.create();
+    ensureWidget();
     showTranslating();
     reportState("translating");
 
@@ -416,7 +492,7 @@
       session.records = [];
     }
 
-    var nodes = D.collectFrom(document.body || document.documentElement, nodeLimit());
+    var nodes = D.collectAll(document.body || document.documentElement, nodeLimit(), { attributes: settings.translateAttributes === true });
     // Put nodes on screen first so the visible text gets translated before
     // the rest of a long page.
     nodes = prioritizeVisible(nodes);
@@ -693,13 +769,13 @@
     roots.forEach(function (root) {
       if (!root || !root.isConnected || seen.has(root) || root.nodeType !== 1) return;
       seen.add(root);
-      D.collectFrom(root).forEach(function (node) {
+      D.collectAll(root, nodeLimit(), { attributes: settings.translateAttributes === true }).forEach(function (node) {
         if (!knownNodes.has(node) && !ownNodes.has(node)) nodes.push(node);
       });
     });
     if (!nodes.length) return;
     var myPass = passId;
-    var chunks = D.buildChunks(nodes);
+    var chunks = D.buildChunks(nodes, chunkLimit());
     if (!chunks.length) return;
     var payload = chunks.map(function (c) { return D.chunkText(c); });
     var from = session.from;
@@ -781,7 +857,8 @@
     originalByNode: originalByNode,
     isActive: function () { return session.active && settings.showTooltip !== false; },
     ensureWidget: ensureWidget,
-    getWidget: function () { return widget; }
+    getWidget: function () { return widget; },
+    t: function (key, subs) { return t(key, subs); }
   });
 
   // ----- messages from background / popup ----------------------------------
@@ -815,6 +892,7 @@
     }
 
     if (msg.type === "getStatus") {
+      var h = host();
       sendResponse({
         ok: true,
         active: session.active,
@@ -823,7 +901,25 @@
         to: session.to,
         progress: session.progress,
         pageLang: detectPageLang(),
-        host: host()
+        host: h,
+        blocked: U.isBlocked(h, settings.blockedSites),
+        siteMode: settings.siteMode,
+        offeredThisSession: offeredThisSession
+      });
+      return;
+    }
+
+    if (msg.type === "resetSiteSession") {
+      // "Спросить снова" (popup) / "Разрешить на этом сайте": forget that the
+      // offer was already shown this session and offer again right away.
+      clearSessionHost(host()).then(function () {
+        offerBlockedForPage = false;
+        // re-evaluate after settings may have changed (e.g. blockedSites)
+        return S.getAll();
+      }).then(function (fresh) {
+        Object.keys(fresh).forEach(function (k) { settings[k] = fresh[k]; });
+        if (shouldOffer()) showOffer();
+        sendResponse({ ok: true });
       });
       return;
     }
@@ -838,14 +934,25 @@
 
   // Settings that affect what the offer bar shows. Other keys (sourceLang,
   // etc.) must not trigger a full re-render of the bar.
-  var OFFER_SETTING_KEYS = ["targetLang", "sourceLang", "offerMode", "blockedSites", "interfaceLang"];
+  var OFFER_SETTING_KEYS = ["targetLang", "sourceLang", "offerMode", "siteMode", "blockedSites", "interfaceLang", "translateAttributes"];
 
   function applySettings(changedKeys) {
     var relevant = changedKeys.some(function (k) { return OFFER_SETTING_KEYS.indexOf(k) !== -1; });
     if (!relevant) return;
-    if (changedKeys.indexOf("interfaceLang") !== -1) invalidateLangCache();
+    if (changedKeys.indexOf("interfaceLang") !== -1) {
+      invalidateLangCache();
+      // The widget's static labels (dictionary card) are captured at creation.
+      if (widget) { widget.destroy(); widget = null; }
+    }
     refreshT().then(function () {
       if (session.active || session.busy) return; // don't disturb an active translation
+      if (changedKeys.indexOf("blockedSites") !== -1 && !U.isBlocked(host(), settings.blockedSites)) {
+        // The host was just unblocked: forget the per-session mark and offer.
+        clearSessionHost(host()).then(function () {
+          if (shouldOffer()) showOffer();
+        });
+        return;
+      }
       if (shouldOffer()) showOffer();
       else if (widget) widget.hide();
     });
@@ -905,6 +1012,14 @@
         }, delayMs);
       } else if (shouldOffer()) {
         setTimeout(function () {
+          if (!shouldOffer()) return;
+          if (settings.siteMode === "once") {
+            wasOfferedThisSession().then(function (already) {
+              if (already) { offeredThisSession = true; return; }
+              if (shouldOffer()) showOffer();
+            });
+            return;
+          }
           if (shouldOffer()) showOffer();
         }, 350);
       }

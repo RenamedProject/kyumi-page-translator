@@ -1,0 +1,305 @@
+{
+  "extDescription": {
+    "message": "Автоматичний переклад сторінок через Google та компактна плашка з пропозицією перекласти."
+  },
+  "actionTitle": {
+    "message": "KYUMI Page Translator"
+  },
+  "appName": {
+    "message": "KYUMI Page Translator"
+  },
+  "btnTranslate": {
+    "message": "Перекласти сторінку"
+  },
+  "btnRestore": {
+    "message": "Оригінал"
+  },
+  "btnRetry": {
+    "message": "Повторити"
+  },
+  "btnSettings": {
+    "message": "Налаштування"
+  },
+  "btnNever": {
+    "message": "Не пропонувати на цьому сайті"
+  },
+  "btnClose": {
+    "message": "Закрити"
+  },
+  "barOffer": {
+    "message": "Перекласти з {from} на {to}?"
+  },
+  "barOfferSame": {
+    "message": "Перекласти сторінку на {to}?"
+  },
+  "barTranslating": {
+    "message": "Перекладаємо…"
+  },
+  "barDone": {
+    "message": "Перекладено з {from}"
+  },
+  "barDoneGeneric": {
+    "message": "Сторінку перекладено"
+  },
+  "barError": {
+    "message": "Не вдалося перекласти"
+  },
+  "barUnsupported": {
+    "message": "Не вдалося визначити мову сторінки"
+  },
+  "barRestored": {
+    "message": "Оригінальний текст відновлено"
+  },
+  "langAuto": {
+    "message": "Визначати автоматично"
+  },
+  "langUnknown": {
+    "message": "невідомо"
+  },
+  "sourceLabel": {
+    "message": "З мови"
+  },
+  "targetLabel": {
+    "message": "На мову"
+  },
+  "siteLabel": {
+    "message": "Ця сторінка"
+  },
+  "siteDetected": {
+    "message": "Визначено мову: {lang}"
+  },
+  "offerMode": {
+    "message": "Коли пропонувати переклад"
+  },
+  "offerAsk": {
+    "message": "Питати плашкою"
+  },
+  "offerAlways": {
+    "message": "Завжди перекладати"
+  },
+  "offerNever": {
+    "message": "Ніколи не перекладати"
+  },
+  "settingBlockedSites": {
+    "message": "Сайти, де переклад не пропонується"
+  },
+  "settingBlockedSitesHint": {
+    "message": "По одному домену в рядку, наприклад example.com. Домен також покриває піддомени (a.example.com); можна писати *.example.com."
+  },
+  "settingTargetLang": {
+    "message": "Мова перекладу за замовчуванням"
+  },
+  "settingOfferMode": {
+    "message": "Поведінка за замовчуванням"
+  },
+  "settingInterfaceLang": {
+    "message": "Мова інтерфейсу"
+  },
+  "settingInterfaceLangAuto": {
+    "message": "Як у системі"
+  },
+  "settingSave": {
+    "message": "Зберегти"
+  },
+  "settingSaved": {
+    "message": "Збережено"
+  },
+  "settingReset": {
+    "message": "Скинути налаштування"
+  },
+  "settingResetDone": {
+    "message": "Налаштування скинуто"
+  },
+  "optionsTitle": {
+    "message": "KYUMI Page Translator — налаштування"
+  },
+  "version": {
+    "message": "1.2.0"
+  },
+  "statusIdle": {
+    "message": "Сторінка не перекладена"
+  },
+  "statusTranslated": {
+    "message": "Сторінку перекладено"
+  },
+  "statusTranslating": {
+    "message": "Перекладаємо…"
+  },
+  "errorNoContentScript": {
+    "message": "Цю сторінку перекласти не можна (внутрішня сторінка браузера)."
+  },
+  "errorNetwork": {
+    "message": "Помилка мережі. Перевірте підключення та повторіть."
+  },
+  "errorApi": {
+    "message": "Сервіс перекладу повернув помилку."
+  },
+  "errorRate": {
+    "message": "Забагато запитів — спробуйте трохи згодом."
+  },
+  "menuTranslate": {
+    "message": "Перекласти сторінку / оригінал"
+  },
+  "menuNever": {
+    "message": "Не пропонувати на цьому сайті"
+  },
+  "barChooseLang": {
+    "message": "Мова перекладу"
+  },
+  "statusProgress": {
+    "message": "Перекладаємо… {done}/{total}"
+  },
+  "settingBlockedRemove": {
+    "message": "Видалити"
+  },
+  "settingBlockedEmpty": {
+    "message": "Заблокованих сайтів немає"
+  },
+  "settingShortcutsHint": {
+    "message": "Гаряча клавіша: Alt+Shift+T — перекласти / оригінал. Кнопка нижче відкриває налаштування сполучень клавіш браузера."
+  },
+  "cmdTranslate": {
+    "message": "Перекласти сторінку / оригінал"
+  },
+  "cmdTranslateDesc": {
+    "message": "Перекласти відкриту сторінку або відновити оригінальний текст"
+  },
+  "settingsResetSection": {
+    "message": "Скинути розділ"
+  },
+  "barChooseSource": {
+    "message": "Мова оригіналу"
+  },
+  "menuTranslateSelection": {
+    "message": "Перекласти виділене"
+  },
+  "selError": {
+    "message": "Не вдалося перекласти виділене"
+  },
+  "selNoSelection": {
+    "message": "Текст не виділено"
+  },
+  "menuTranslateSelectionTitle": {
+    "message": "Перекласти виділений текст на сторінці"
+  },
+  "sectionTranslation": {
+    "message": "Переклад"
+  },
+  "sectionPages": {
+    "message": "Сторінки"
+  },
+  "sectionInterface": {
+    "message": "Інтерфейс"
+  },
+  "sectionAbout": {
+    "message": "Про програму"
+  },
+  "settingSourceLang": {
+    "message": "Мова оригіналу за замовчуванням"
+  },
+  "settingShowTooltip": {
+    "message": "Показувати оригінал при наведенні (тултіп)"
+  },
+  "settingTranslateSelection": {
+    "message": "Перекладати виділений текст (контекстне меню)"
+  },
+  "settingAutoDelay": {
+    "message": "Затримка автоперекладу (секунди)"
+  },
+  "settingAutoDelayHint": {
+    "message": "Затримка перед перекладом нової сторінки в режимі «Завжди перекладати»."
+  },
+  "settingMaxNodes": {
+    "message": "Максимум текстових вузлів на сторінку"
+  },
+  "settingMaxNodesHint": {
+    "message": "0 — значення за замовчуванням (8000)."
+  },
+  "settingMaxChunk": {
+    "message": "Максимум символів в одному запиті"
+  },
+  "settingMaxChunkHint": {
+    "message": "0 — значення за замовчуванням (3000)."
+  },
+  "settingTestTitle": {
+    "message": "Перевірка перекладу"
+  },
+  "settingTestBtn": {
+    "message": "Перевірити"
+  },
+  "settingTestOk": {
+    "message": "Працює: «Hello» → «{out}»"
+  },
+  "settingTestErr": {
+    "message": "Помилка: {err}"
+  },
+  "settingOpenExtension": {
+    "message": "Відкрити сторінку розширення"
+  },
+  "settingLinks": {
+    "message": "GitHub · Релізи · Issues · Зміни"
+  },
+  "settingUnblockAll": {
+    "message": "Розблокувати всі"
+  },
+  "settingBlockedCount": {
+    "message": "Заблоковано: {n}"
+  },
+  "siteMode": {
+    "message": "Поведінка на сайтах"
+  },
+  "siteModeAsk": {
+    "message": "Питати щоразу"
+  },
+  "siteModeOnce": {
+    "message": "Питати раз за сеанс"
+  },
+  "siteModeNever": {
+    "message": "Не пропонувати"
+  },
+  "settingSiteModeHint": {
+    "message": "Як поводиться плашка на сайті. Заблоковані сайти завжди пропускаються."
+  },
+  "settingTranslateAttributes": {
+    "message": "Перекладати атрибути (title, alt, placeholder, aria-label)"
+  },
+  "cardOriginal": {
+    "message": "Оригінал"
+  },
+  "cardTranslation": {
+    "message": "Переклад"
+  },
+  "btnCopy": {
+    "message": "Копіювати"
+  },
+  "btnCopied": {
+    "message": "Скопійовано"
+  },
+  "btnAskAgain": {
+    "message": "Запитати знову на цьому сайті"
+  },
+  "statusBlocked": {
+    "message": "Переклад для цього сайту вимкнено"
+  },
+  "btnUnblockSite": {
+    "message": "Дозволити на цьому сайті"
+  },
+  "btnTranslateSelection": {
+    "message": "Перекласти виділене"
+  },
+  "btnShowOriginal": {
+    "message": "Показати оригінал"
+  },
+  "settingShortcutBtn": {
+    "message": "Змінити комбінацію"
+  },
+  "settingShortcutHint": {
+    "message": "Відкриває сторінку сполучень клавіш браузера (chrome://extensions/shortcuts)."
+  },
+  "settingInterfaceLangNote": {
+    "message": "Мови інтерфейсу: English, Русский, Deutsch, Українська. «Як у системі» бере мову браузера."
+  },
+  "cardTitle": {
+    "message": "Оригінал і переклад"
+  }
+}

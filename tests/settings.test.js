@@ -70,5 +70,23 @@ test("resolveLocale follows system (ru) when auto", () => {
   assert.strictEqual(S.resolveLocale("en"), "en");
 });
 
+test("new defaults: siteMode=ask, translateAttributes=false, 4 UI locales", () => {
+  const d = S.defaults();
+  assert.strictEqual(d.siteMode, "ask");
+  assert.strictEqual(d.translateAttributes, false);
+  assert.strictEqual(Array.from(S.UI_LOCALES).join(","), "en,ru,de,uk");
+  assert.strictEqual(S.resolveLocale("de"), "de");
+  assert.strictEqual(S.resolveLocale("uk"), "uk");
+});
+
+test("detectSystemLocale picks the shipped locale or falls back to en", () => {
+  assert.strictEqual(S.detectSystemLocale("uk-UA"), "uk");
+  assert.strictEqual(S.detectSystemLocale("de-DE"), "de");
+  assert.strictEqual(S.detectSystemLocale("ru"), "ru");
+  assert.strictEqual(S.detectSystemLocale("en-GB"), "en");
+  assert.strictEqual(S.detectSystemLocale("fr-FR"), "en");
+  assert.strictEqual(S.detectSystemLocale(""), "en");
+});
+
 if (process.exitCode) console.error("\n" + passed + " passed, some failed");
 else console.log("\n" + passed + " passed");

@@ -84,7 +84,7 @@
     "message": "Сайты, где перевод не предлагается"
   },
   "settingBlockedSitesHint": {
-    "message": "По одному домену в строке, например example.com"
+    "message": "По одному домену в строке, например example.com. Домен также покрывает поддомены (a.example.com); можно писать *.example.com."
   },
   "settingTargetLang": {
     "message": "Язык перевода по умолчанию"
@@ -114,7 +114,7 @@
     "message": "KYUMI Page Translator — настройки"
   },
   "version": {
-    "message": "1.1.0"
+    "message": "1.2.0"
   },
   "statusIdle": {
     "message": "Страница не переведена"
@@ -156,7 +156,7 @@
     "message": "Заблокированных сайтов нет"
   },
   "settingShortcutsHint": {
-    "message": "Горячая клавиша: Alt+Shift+T — перевести / оригинал. Контекстное меню: правый клик на странице."
+    "message": "Горячая клавиша: Alt+Shift+T — перевести / оригинал. Кнопка ниже открывает настройки сочетаний браузера."
   },
   "cmdTranslate": {
     "message": "Перевести страницу / оригинал"
@@ -244,5 +244,62 @@
   },
   "settingBlockedCount": {
     "message": "Заблокировано: {n}"
+  },
+  "siteMode": {
+    "message": "Поведение на сайтах"
+  },
+  "siteModeAsk": {
+    "message": "Спрашивать каждый раз"
+  },
+  "siteModeOnce": {
+    "message": "Спрашивать раз за сессию"
+  },
+  "siteModeNever": {
+    "message": "Не предлагать"
+  },
+  "settingSiteModeHint": {
+    "message": "Как ведёт себя плашка на сайте. Заблокированные сайты пропускаются всегда."
+  },
+  "settingTranslateAttributes": {
+    "message": "Переводить атрибуты (title, alt, placeholder, aria-label)"
+  },
+  "cardOriginal": {
+    "message": "Оригинал"
+  },
+  "cardTranslation": {
+    "message": "Перевод"
+  },
+  "btnCopy": {
+    "message": "Копировать"
+  },
+  "btnCopied": {
+    "message": "Скопировано"
+  },
+  "btnAskAgain": {
+    "message": "Спросить снова на этом сайте"
+  },
+  "statusBlocked": {
+    "message": "Перевод для этого сайта отключён"
+  },
+  "btnUnblockSite": {
+    "message": "Разрешить на этом сайте"
+  },
+  "btnTranslateSelection": {
+    "message": "Перевести выделенное"
+  },
+  "btnShowOriginal": {
+    "message": "Показать оригинал"
+  },
+  "settingShortcutBtn": {
+    "message": "Изменить сочетание"
+  },
+  "settingShortcutHint": {
+    "message": "Открывает страницу сочетаний браузера (chrome://extensions/shortcuts)."
+  },
+  "settingInterfaceLangNote": {
+    "message": "Языки интерфейса: English, Русский, Deutsch, Українська. «Как в системе» берёт язык браузера."
+  },
+  "cardTitle": {
+    "message": "Оригинал и перевод"
   }
 }

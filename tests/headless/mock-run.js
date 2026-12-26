@@ -156,6 +156,67 @@ async function main() {
     await sleep(400);
     check("tooltip hides when the mouse leaves", (await inExt(`document.getElementById('kyumi-bar-host').shadowRoot.querySelector('.kyumi-tip').classList.contains('kyumi-tip-visible')`)) === false);
 
+    // --- D: attributes (title / alt / placeholder) --------------------------
+    await setSync({ sourceLang: "auto", targetLang: "ru", translateAttributes: true });
+    await page.send("Page.navigate", { url: url("?attr=1") });
+    await sleep(2500);
+    await translateViaButton();
+    await L.waitFor(async () => String(await inPage(`document.querySelector('h1').textContent`)).indexOf("RU[ru]") === 0, 9000, 150);
+    await L.waitFor(async () => String(await inPage(`document.querySelector('#add').getAttribute('title') || ''`)).indexOf("RU[ru]") === 0, 9000, 150);
+    check("title attribute translated", (await inPage(`document.querySelector('#add').getAttribute('title')`)) === "RU[ru]Add a paragraph", await inPage(`document.querySelector('#add').getAttribute('title')`));
+    check("placeholder attribute translated", (await inPage(`document.querySelector('#search').getAttribute('placeholder')`)) === "RU[ru]Search this page", await inPage(`document.querySelector('#search').getAttribute('placeholder')`));
+    check("alt attribute translated", (await inPage(`document.querySelector('#pic').getAttribute('alt')`)) === "RU[ru]An orange square", await inPage(`document.querySelector('#pic').getAttribute('alt')`));
+    // restore brings the attributes back
+    await inExt(`(function(){var h=document.getElementById('kyumi-bar-host'); var b=h&&h.shadowRoot.querySelector('.kyumi-btn-ghost'); if(b) b.click();})()`);
+    await sleep(300);
+    check("attributes restored after original", (await inPage(`document.querySelector('#add').getAttribute('title')`)) === "Add a paragraph");
+    // default (off): attributes untouched
+    await setSync({ translateAttributes: false });
+    await page.send("Page.navigate", { url: url("?attr=2") });
+    await sleep(2500);
+    await translateViaButton();
+    await L.waitFor(async () => String(await inPage(`document.querySelector('h1').textContent`)).indexOf("RU[ru]") === 0, 9000, 150);
+    check("attributes untouched when the setting is off", (await inPage(`document.querySelector('#add').getAttribute('title')`)) === "Add a paragraph");
+
+    // --- E: dictionary card on click of a translated paragraph ---------------
+    await setSync({ sourceLang: "auto", targetLang: "ru" });
+    await page.send("Page.navigate", { url: url("?card=1") });
+    await sleep(2500);
+    await translateViaButton();
+    await L.waitFor(async () => /^RU\[ru\]/.test(String(await inPage(`document.querySelectorAll('p')[0].textContent`))), 25000, 200);
+    await inPage(`window.scrollTo(0, 0)`);
+    const pt2 = JSON.parse(await inPage(`(function(){var p=document.querySelectorAll('p')[0]; var r=p.getBoundingClientRect(); return JSON.stringify({x:Math.round(r.left+20), y:Math.round(r.top+r.height/2)});})()`));
+    await page.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: pt2.x, y: pt2.y });
+    await sleep(700);
+    await page.send("Input.dispatchMouseEvent", { type: "mousePressed", x: pt2.x, y: pt2.y, button: "left", clickCount: 1 });
+    await page.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: pt2.x, y: pt2.y, button: "left", clickCount: 1 });
+    await L.waitFor(() => inExt(`document.getElementById('kyumi-bar-host').shadowRoot.querySelector('.kyumi-card').classList.contains('kyumi-card-visible')`), 4000, 100);
+    const card = JSON.parse(String(await inExt(`(function(){var c=document.getElementById('kyumi-bar-host').shadowRoot.querySelector('.kyumi-card'); return JSON.stringify({visible:c.classList.contains('kyumi-card-visible'), orig:c.querySelector('.kyumi-card-original').textContent, trans:c.querySelector('.kyumi-card-translated').textContent, copy:c.querySelector('.kyumi-card-copy').textContent});})()`)).replace(/undefined/g, '""'));
+    check("dictionary card opens on click of a translated paragraph", card.visible === true);
+    check("card shows the original and the translation", /This page is written in English/.test(card.orig) && /^RU\[ru\]/.test(card.trans), card.orig.slice(0, 40) + " | " + card.trans.slice(0, 40));
+    check("card has a copy button", /Копировать/.test(card.copy) || /Copy/.test(card.copy), card.copy);
+    // Escape closes the card, the paragraph stays translated
+    await page.send("Runtime.evaluate", { expression: `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`, returnByValue: true });
+    await sleep(150);
+    check("dictionary card closes on Escape", (await inExt(`document.getElementById('kyumi-bar-host').shadowRoot.querySelector('.kyumi-card').classList.contains('kyumi-card-visible')`)) === false);
+    check("page stays translated after closing the card", /^RU\[ru\]/.test(String(await inPage(`document.querySelectorAll('p')[0].textContent`))));
+
+    // --- F: siteMode "once" — a reload does not offer the bar again ----------
+    await setSync({ sourceLang: "auto", targetLang: "ru", siteMode: "once" });
+    await sw.send("Runtime.evaluate", { expression: `chrome.storage.session.clear()`, returnByValue: true, awaitPromise: true });
+    await page.send("Page.navigate", { url: url("?once=1") });
+    await sleep(2500);
+    check("siteMode once: offer shown the first time", (await inExt(`(function(){var h=document.getElementById('kyumi-bar-host'); return !!(h && h.shadowRoot.querySelector('.kyumi-msg').textContent);})()`)) === true);
+    await page.send("Page.navigate", { url: url("?once=2") });
+    await sleep(2200);
+    check("siteMode once: no offer on the next page in the same session", (await inExt(`(function(){var h=document.getElementById('kyumi-bar-host'); return h ? !!h.shadowRoot.querySelector('.kyumi-msg').textContent : '';})()`)) === false || (await inExt(`(function(){var h=document.getElementById('kyumi-bar-host'); return h ? h.shadowRoot.querySelector('.kyumi-bar').classList.contains('kyumi-visible') : false;})()`)) === false);
+    // "ask again" via the content-script message (what the popup button sends)
+    const tab3 = await L.findWebTabId(sw, SITE_PORT);
+    await sw.send("Runtime.evaluate", { expression: `relayToTab(${tab3}, { type: "resetSiteSession" })`, returnByValue: true, awaitPromise: true });
+    await sleep(400);
+    check("siteMode once: ask again brings the offer back", (await inExt(`(function(){var h=document.getElementById('kyumi-bar-host'); return h ? h.shadowRoot.querySelector('.kyumi-bar').classList.contains('kyumi-visible') : false;})()`)) === true);
+    await setSync({ siteMode: "ask" });
+
     check.summary();
   } finally {
     try { sw && sw.close(); } catch (e) {}

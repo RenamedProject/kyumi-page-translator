@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-ff8c1a">
+  <a href="https://github.com/RenamedProject/kyumi-page-translator/actions/workflows/test.yml"><img alt="tests" src="https://github.com/RenamedProject/kyumi-page-translator/actions/workflows/test.yml/badge.svg"></a>
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-ff8c1a">
   <img alt="platform" src="https://img.shields.io/badge/platform-Chromium%20%7C%20Chrome%20%7C%20Helium%20%7C%20Brave%20%7C%20Edge-3d4046">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3d4046">
 </p>
@@ -32,16 +33,41 @@ Helium, Brave, Edge, Vivaldi, Opera.
 | ⌨️ **Хоткей и меню** | `Alt+Shift+T` — перевести/оригинал · правый клик — перевод страницы, выделенного и «не предлагать» |
 | 🖱️ **Перевод выделенного** | Выделил → правый клик → компактный бабл с переводом рядом (Esc / клик вне — закрыть) |
 | 💬 **Тултип с оригиналом** | Наведи на переведённый абзац — покажет исходный текст |
-| ⚙️ **Гибкие настройки** | Режим (спрашивать / всегда / никогда), сайты-исключения, язык интерфейса (система / ru / en) |
-| 📊 **Прогресс** | В popup: «Переводим… X/Y», статус страницы |
+| 📖 **Словарь по клику** | Клик по переведённому абзацу — карточка «оригинал + перевод» с кнопкой «Копировать» |
+| 🏷️ **Перевод атрибутов** | `title`, `alt`, `placeholder`, `aria-label` — опционально (по умолчанию выкл.) |
+| 🔁 **Режим сайтов** | Спрашивать каждый раз / раз за сессию / не предлагать; «Разрешить» и «Спросить снова» в popup |
+| 🎹 **Хоткей** | `Alt+Shift+T`; кнопка «Изменить сочетание» открывает настройки сочетаний браузера |
+| 🌐 **4 языка интерфейса** | English · Русский · Deutsch · Українська (или как в системе) |
+| ⚙️ **Гибкие настройки** | Режим, задержка автоперевода, лимиты, сайты-исключения (с поддоменами, `*.example.com`) |
+| 📊 **Прогресс** | В popup: «Переводим… X/Y», статус страницы, кнопки «Перевести выделенное» и «Показать оригинал» |
 
 > Перевод идёт через бесплатный веб-эндпоинт `translate.googleapis.com`.
+
+## Скриншоты
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/offer.png" alt="Плашка-предложение перевести страницу"><br><sub><b>Плашка-предложение</b> — страница на английском</sub></td>
+    <td width="50%"><img src="docs/screenshots/translated.png" alt="Страница после перевода"><br><sub><b>Перевод</b> — разметка и блоки кода не тронуты</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/selection.png" alt="Перевод выделенного текста"><br><sub><b>Перевод выделенного</b> — бабл рядом с выделением</sub></td>
+    <td width="50%"><img src="docs/screenshots/tooltip.png" alt="Тултип с оригиналом"><br><sub><b>Тултип с оригиналом</b> — при наведении на абзац</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dictionary.png" alt="Словарь по клику на переведённый абзац"><br><sub><b>Словарь</b> — клик по абзацу: оригинал, перевод, «Копировать»</sub></td>
+    <td width="50%"><img src="docs/screenshots/popup.png" alt="Popup расширения"><br><sub><b>Popup</b> — статус, языки, перевод выделенного, «Показать оригинал»</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/options.png" alt="Настройки расширения"><br><sub><b>Настройки</b> — 5 секций: перевод, страницы, сайты, интерфейс, «О программе»</sub></td>
+  </tr>
+</table>
 
 ## Установка
 
 **Из GitHub Releases (рекомендуется)**
 
-1. Скачай [`kyumi-page-translator-1.1.0.zip`](https://github.com/RenamedProject/kyumi-page-translator/releases/latest/download/kyumi-page-translator-1.1.0.zip) и распакуй в папку.
+1. Скачай **последний релиз** → [`Releases`](https://github.com/RenamedProject/kyumi-page-translator/releases/latest) → `kyumi-page-translator-<версия>.zip` и распакуй в папку.
 2. Открой `chrome://extensions` (или `helium://extensions`, `edge://extensions`, `brave://extensions`).
 3. Включи **Режим разработчика** → **Загрузить распакованное** → выбери папку.
 4. Иконка **K** появится на панели.
@@ -65,8 +91,8 @@ cd kyumi-page-translator
 ## Тесты
 
 ```bash
-node tests/run.js                                                      # 30 юнит-проверок (без зависимостей)
-node tests/headless/mock-run.js --browser helium-browser --extension "$PWD"   # 15 проверок офлайн (fetch-мок)
+node tests/run.js                                                      # 35 юнит-проверок (без зависимостей)
+node tests/headless/mock-run.js --browser helium-browser --extension "$PWD"   # 28 проверок офлайн (fetch-мок)
 node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 6 проверок с сетью
 ```
 
@@ -76,7 +102,7 @@ node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 
 
 ```
 kyumi-translator/
-├── manifest.json            MV3-манифест (version 1.1.0)
+├── manifest.json            MV3-манифест (version 1.2.0)
 ├── background.js            service worker: API, состояние вкладок, badge, меню, команды
 ├── shared/
 │   ├── util.js              языки, определение языка, hostOf/isBlocked
@@ -85,28 +111,33 @@ kyumi-translator/
 │   └── translator.js        клиент Google Translate (батчи, LRU, ретраи, дедуп)
 ├── content/
 │   ├── dom.js               обход DOM, блоки кода, нарезка длинных узлов
-│   ├── widget.js            плашка/бабл/тултип (shadow DOM)
+│   ├── widget.js            плашка/бабл/тултип/словарь (shadow DOM)
 │   ├── selection.js         перевод выделенного
 │   ├── tooltip.js           тултип с оригиналом
 │   └── content.js           сценарий страницы: предложение, перевод, observer
 ├── popup/ · options/        интерфейс и настройки
-├── icons/ · _locales/       иконка M и сообщения en/ru
-├── docs/                    PERFORMANCE.md · LIMITATIONS.md
+├── icons/ · _locales/       иконка M и сообщения en/ru/de/uk
+├── docs/                    USAGE.md · PERFORMANCE.md · LIMITATIONS.md · screenshots/
 ├── scripts/pack.sh          сборка ZIP для релиза
+├── scripts/release.sh       версия + тесты + ZIP + тег
 └── tests/                   юнит (node) + headless CDP (офлайн/сеть)
 ```
 
 ## Сборка релиза
 
 ```bash
-scripts/pack.sh     # → dist/kyumi-page-translator-1.1.0.zip (только файлы расширения)
+scripts/pack.sh          # → dist/kyumi-page-translator-1.2.0.zip (только файлы расширения)
+scripts/release.sh 1.2.0 # версия везде + CHANGELOG-проверка + тесты + ZIP + тег v1.2.0
 ```
 
 ZIP прикрепляется к GitHub Release; после правок обновление ставится кнопкой
-**«Обновить»** на странице расширений.
+**«Обновить»** на странице расширений. CI
+([`.github/workflows/test.yml`](.github/workflows/test.yml)) гоняет юнит-тесты
+и `node --check` на каждый push/PR.
 
 ## Документация
 
+- [`docs/USAGE.md`](docs/USAGE.md) — как пользоваться: плашка, popup, хоткей, меню, тултип, словарь, выделение, настройки.
 - [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — скорость: батчи, кэш, ретраи, две волны; заметки по Helium.
 - [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) — известные ограничения.
 - [`CHANGELOG.md`](CHANGELOG.md) — история версий.

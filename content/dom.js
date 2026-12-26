@@ -98,6 +98,72 @@ var KyumiDom = (function () {
     return textNodesIn(root || document.documentElement, maxNodes);
   }
 
+  // Attributes whose values are user-visible text (tooltips, icon buttons,
+  // placeholders, screen-reader labels). Translated only when the
+  // translateAttributes setting is on.
+  var TRANSLATE_ATTRS = ["title", "alt", "placeholder", "aria-label"];
+
+  // A fake text node standing for an element attribute: it exposes the same
+  // surface the chunking/apply code needs (nodeValue, _kyumiTranslated,
+  // tagName for debugging) so attributes travel through the regular pipeline.
+  function attrNode(el, attr) {
+    return {
+      kind: "attr",
+      el: el,
+      attr: attr,
+      tagName: el.tagName || "",
+      get nodeValue() { return el.getAttribute(attr) || ""; },
+      set nodeValue(v) { el.setAttribute(attr, v === null || v === undefined ? "" : String(v)); }
+    };
+  }
+
+  // Walk start..limit elements with attributes; used by collectFrom when
+  // attributes are enabled (takes an optional `skip` set of elements already
+  // handled, so a node added to an existing subtree is not re-queued). Roots may be a document or a freshly added
+  // element (dynamic content).
+  function attributeNodesIn(root, maxNodes, limit) {
+    var out = [];
+    var cap = (typeof maxNodes === "number" && maxNodes > 0) ? maxNodes : MAX_NODES;
+    var scope = root || document.documentElement;
+    var all = [];
+    if (scope.nodeType === 1) all.push(scope);
+    if (scope.querySelectorAll) {
+      var found = scope.querySelectorAll(TRANSLATE_ATTRS.map(function (a) { return "[" + a + "]"; }).join(","));
+      for (var i = 0; i < found.length; i++) all.push(found[i]);
+    }
+    for (var j = 0; j < all.length && (limit === undefined || out.length + limit < cap); j++) {
+      var el = all[j];
+      if (!el || el.nodeType !== 1) continue;
+      // INPUT/IMG/SVG/TEXTAREA are in SKIP_TAGS (their *text* must not be
+      // translated), but their own attributes (placeholder, alt, title) are
+      // exactly what the user reads. Only skip elements inside code blocks
+      // or explicitly marked no-translate.
+      if (isInsidePre(el)) continue;
+      if (el.isContentEditable) continue;
+      if (el.classList && (el.classList.contains("kyumi-no-translate") || el.classList.contains("notranslate"))) continue;
+      if (el.getAttribute && el.getAttribute("translate") !== null && el.getAttribute("translate").toLowerCase() === "no") continue;
+      if (!isVisible(el)) continue;
+      for (var a = 0; a < TRANSLATE_ATTRS.length; a++) {
+        var attr = TRANSLATE_ATTRS[a];
+        var val = el.getAttribute(attr);
+        if (val === null) continue;
+        if (val.trim().length < MIN_TEXT_LEN) continue;
+        out.push(attrNode(el, attr));
+      }
+    }
+    return out;
+  }
+
+  // collectFrom(root, maxNodes, opts) — opts.attributes adds attribute nodes.
+  function collectAll(root, maxNodes, opts) {
+    var out = textNodesIn(root || document.documentElement, maxNodes);
+    if (opts && opts.attributes) {
+      out = out.concat(attributeNodesIn(root, maxNodes, out.length));
+      if (out.length > maxNodes) out.length = maxNodes;
+    }
+    return out;
+  }
+
   // Split a long text into <= MAX_CHUNK pieces, preferring sentence/word
   // boundaries so the translated fragments can be glued back together.
   function splitOversized(text, limit) {
@@ -182,6 +248,10 @@ var KyumiDom = (function () {
     MAX_CHUNK: MAX_CHUNK,
     MAX_NODES: MAX_NODES,
     collectFrom: collectFrom,
+    collectAll: collectAll,
+    attributeNodesIn: attributeNodesIn,
+    attrNode: attrNode,
+    TRANSLATE_ATTRS: TRANSLATE_ATTRS,
     buildChunks: buildChunks,
     chunkPayload: chunkPayload,
     chunkText: chunkText,

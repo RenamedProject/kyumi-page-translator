@@ -88,10 +88,38 @@
     "  white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none;",
     "  opacity: 0; transform: translateY(-3px); transition: opacity 0.12s ease, transform 0.12s ease;",
     "}",
-    ".kyumi-tip.kyumi-tip-visible { opacity: 1; transform: translateY(0); }"
+    ".kyumi-tip.kyumi-tip-visible { opacity: 1; transform: translateY(0); }",
+    "/* dictionary card opened by clicking a translated paragraph */",
+    ".kyumi-card {",
+    "  position: fixed; z-index: 2147483647; display: block; width: min(380px, calc(100vw - 24px));",
+    "  padding: 12px 14px; border-radius: 14px; background: #23262b; color: #f2f3f5;",
+    "  border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 12px 34px rgba(0,0,0,0.5);",
+    "  font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;",
+    "  box-sizing: border-box; opacity: 0; transform: translateY(-4px); pointer-events: none;",
+    "  transition: opacity 0.14s ease, transform 0.14s ease;",
+    "}",
+    ".kyumi-card.kyumi-card-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }",
+    ".kyumi-card-close { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: #cfd3da; font: 16px/1 sans-serif; cursor: pointer; padding: 0; }",
+    ".kyumi-card-close:hover { background: rgba(255,255,255,0.08); color: #fff; }",
+    ".kyumi-card-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: #9ea5af; margin: 0 0 3px; }",
+    ".kyumi-card-block { margin: 0 0 10px; padding-right: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }",
+    ".kyumi-card-original { color: #b9bec7; }",
+    ".kyumi-card-translated { color: #f2f3f5; font-weight: 600; }",
+    ".kyumi-card-actions { display: flex; gap: 6px; }",
+    ".kyumi-card-btn { appearance: none; border: 0; cursor: pointer; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12px; line-height: 1.35; }",
+    ".kyumi-card-copy { background: #ff8c1a; color: #1b1e23; font-weight: 700; }",
+    ".kyumi-card-copy:hover { background: #ffa23d; }",
+    ".kyumi-card-done { background: rgba(155, 226, 155, 0.18); color: #9be29b; }"
   ].join("\n");
 
-  function createWidget() {
+  function createWidget(opts) {
+    opts = opts || {};
+    var ui = {
+      original: opts.labelOriginal || "Original",
+      translation: opts.labelTranslation || "Translation",
+      copy: opts.labelCopy || "Copy",
+      copied: opts.labelCopied || "Copied"
+    };
     var host = document.createElement("div");
     host.id = "kyumi-bar-host";
     host.style.cssText = "all: initial; position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 2147483647;";
@@ -122,6 +150,19 @@
     tip.className = "kyumi-tip";
     tip.setAttribute("role", "tooltip");
     shadow.appendChild(tip);
+
+    var card = document.createElement("div");
+    card.className = "kyumi-card";
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-label", "original");
+    card.innerHTML =
+      '<button type="button" class="kyumi-card-close" aria-label="×">×</button>' +
+      '<div class="kyumi-card-label kyumi-card-label-original"></div>' +
+      '<p class="kyumi-card-block kyumi-card-original"></p>' +
+      '<div class="kyumi-card-label kyumi-card-label-translated"></div>' +
+      '<p class="kyumi-card-block kyumi-card-translated"></p>' +
+      '<div class="kyumi-card-actions"><button type="button" class="kyumi-card-btn kyumi-card-copy"></button></div>';
+    shadow.appendChild(card);
 
     var bubbleText = bubble.querySelector(".kyumi-bubble-text");
     bubble.querySelector(".kyumi-bubble-close").addEventListener("click", function (ev) {
@@ -255,6 +296,85 @@
       tip.classList.remove("kyumi-tip-visible");
     }
 
+    // Dictionary card: original + translation + copy button. The card is
+    // opened by clicking a translated paragraph (or the tooltip).
+    var cardOriginal = card.querySelector(".kyumi-card-original");
+    var cardTranslated = card.querySelector(".kyumi-card-translated");
+    var cardCopy = card.querySelector(".kyumi-card-copy");
+    var cardState = { original: "", translation: "" };
+
+    card.querySelector(".kyumi-card-close").addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      hideCard();
+    });
+    cardCopy.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      copyCard();
+    });
+
+    function copyCard() {
+      var text = cardState.translation || cardState.original || "";
+      if (!text) return;
+      var done = function () {
+        cardCopy.textContent = ui.copied;
+        cardCopy.classList.add("kyumi-card-done");
+        setTimeout(function () {
+          cardCopy.textContent = ui.copy;
+          cardCopy.classList.remove("kyumi-card-done");
+        }, 1400);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+          return;
+        }
+      } catch (e) { /* fall through */ }
+      fallbackCopy(text, done);
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      } catch (e) { /* ignore */ }
+    }
+
+    function showCard(info) {
+      if (!info) return;
+      ensureMounted();
+      cardState.original = info.original || "";
+      cardState.translation = info.translation || "";
+      card.querySelector(".kyumi-card-label-original").textContent = ui.original;
+      card.querySelector(".kyumi-card-label-translated").textContent = ui.translation;
+      cardOriginal.textContent = cardState.original;
+      cardTranslated.textContent = cardState.translation;
+      cardCopy.textContent = ui.copy;
+      cardCopy.classList.remove("kyumi-card-done");
+      cardCopy.style.display = info.canCopy === false ? "none" : "";
+      // Anchor near the element that was clicked (left-top, clamped).
+      var x = 16, y = 16;
+      if (info.anchor && info.anchor.getBoundingClientRect) {
+        try {
+          var r = info.anchor.getBoundingClientRect();
+          x = Math.max(8, Math.min(r.left, (window.innerWidth || 800) - 380));
+          y = Math.max(8, Math.min(r.bottom + 8, (window.innerHeight || 600) - 200));
+        } catch (e) { /* ignore */ }
+      }
+      card.style.left = Math.round(x) + "px";
+      card.style.top = Math.round(y) + "px";
+      card.classList.add("kyumi-card-visible");
+    }
+
+    function hideCard() {
+      card.classList.remove("kyumi-card-visible");
+    }
+
     // Clicking anywhere outside the bubble closes it.
     if (typeof document !== "undefined" && document.addEventListener) {
       document.addEventListener("pointerdown", function (ev) {
@@ -263,7 +383,14 @@
         hideBubble();
       }, true);
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape") hideBubble();
+        if (ev.key === "Escape") { hideBubble(); hideCard(); hideTip(); }
+      }, true);
+      // Clicking outside the card closes it (clicks on a translated paragraph
+      // are handled by the tooltip module before this listener sees them).
+      document.addEventListener("pointerdown", function (ev) {
+        if (!card.classList.contains("kyumi-card-visible")) return;
+        if (host.contains(ev.target)) return;
+        hideCard();
       }, true);
     }
 
@@ -288,6 +415,8 @@
       hideBubble: hideBubble,
       showTip: showTip,
       hideTip: hideTip,
+      showCard: showCard,
+      hideCard: hideCard,
       destroy: destroy
     };
   }

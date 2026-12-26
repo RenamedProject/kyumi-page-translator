@@ -3,15 +3,24 @@
 var KyumiSettings = (function () {
   "use strict";
 
+  // Interface languages shipped in _locales/. "auto" follows the browser
+  // UI language; an unknown system language falls back to English.
+  var UI_LOCALES = ["en", "ru", "de", "uk"];
+
   var DEFAULTS = {
     targetLang: "ru",
     sourceLang: "auto",
     offerMode: "ask", // "ask" | "always" | "never"
+    // Per-site behaviour: "ask" offers the bar, "once" offers it once per
+    // browser session (the bar can be brought back from the popup), "never"
+    // hides it for good.
+    siteMode: "ask", // "ask" | "once" | "never"
     blockedSites: [], // domains where translation is never offered
-    interfaceLang: "auto", // "auto" | "en" | "ru"
+    interfaceLang: "auto", // "auto" | one of UI_LOCALES
     // Behaviour toggles (settings page)
     showTooltip: true, // hover tooltip with the original text
     translateSelection: true, // context-menu "translate selection" + bubble
+    translateAttributes: false, // title / alt / placeholder / aria-label
     autoTranslateDelaySec: 0.35, // delay before translating a fresh page (offerMode "always")
     // Limits
     maxNodes: 8000, // max text nodes per pass
@@ -65,16 +74,27 @@ var KyumiSettings = (function () {
     return Object.assign({}, DEFAULTS);
   }
 
+  // Pick the UI locale from a system language tag ("uk-UA" -> "uk"); English
+  // when the browser UI is in a language we do not ship.
+  function detectSystemLocale(sys) {
+    var tag = String(sys || "").toLowerCase();
+    for (var i = 0; i < UI_LOCALES.length; i++) {
+      var code = UI_LOCALES[i];
+      if (tag === code || tag.indexOf(code + "-") === 0 || tag.indexOf(code + "_") === 0) return code;
+    }
+    return "en";
+  }
+
   // Interface language follows the system (browser UI) locale by default.
   function resolveLocale(interfaceLang) {
-    if (interfaceLang === "ru" || interfaceLang === "en") return interfaceLang;
+    if (UI_LOCALES.indexOf(interfaceLang) !== -1) return interfaceLang;
     var sys = "";
     try {
       sys = chrome.i18n.getUILanguage() || navigator.language || "en";
     } catch (e) {
       sys = navigator.language || "en";
     }
-    return /^ru\b/i.test(sys) ? "ru" : "en";
+    return detectSystemLocale(sys);
   }
 
   var overrides = {};
@@ -193,6 +213,15 @@ var KyumiSettings = (function () {
       var entry = catalog && catalog[key];
       var entryNames = entryNamesFor(entry) || PLACEHOLDER_ORDER[key] || null;
       if (raw) return substitute(raw, substitutions, entryNames);
+      // An override catalog that predates a key falls back to the catalog
+      // passed for the interface language — never to the raw key when the
+      // system catalog can answer.
+      if (catalog) {
+        try {
+          var sysMsg = chrome.i18n.getMessage(key, Array.isArray(substitutions) ? substitutions : (substitutions === undefined ? undefined : [substitutions]));
+          if (sysMsg) return substitute(sysMsg, substitutions, entryNames);
+        } catch (e) { /* ignore */ }
+      }
       try {
         // Helium returns the localized template with placeholders intact;
         // expand them ourselves so placeholders always get filled in.
@@ -225,6 +254,8 @@ var KyumiSettings = (function () {
 
   return {
     DEFAULTS: DEFAULTS,
+    UI_LOCALES: UI_LOCALES,
+    detectSystemLocale: detectSystemLocale,
     get: get,
     getAll: getAll,
     save: save,

@@ -78,6 +78,19 @@ test("normal paragraph text is not skipped", () => {
   assert.strictEqual(D.isSkippedElement(fakeEl("P")), false);
 });
 
+test("attrNode reads/writes the attribute through nodeValue", () => {
+  const attrs = { title: "Hello" };
+  const el = { tagName: "IMG", getAttribute: (a) => (a in attrs ? attrs[a] : null), setAttribute: (a, v) => { attrs[a] = v; } };
+  const n = D.attrNode(el, "title");
+  assert.strictEqual(n.nodeValue, "Hello");
+  n.nodeValue = "Привет";
+  assert.strictEqual(attrs.title, "Привет");
+});
+
+test("TRANSLATE_ATTRS covers title, alt, placeholder, aria-label", () => {
+  assert.strictEqual(Array.from(D.TRANSLATE_ATTRS).join(","), "title,alt,placeholder,aria-label");
+});
+
 // ---- buildChunks / splitOversized -----------------------------------------
 
 test("short nodes are grouped into one chunk and sent joined by newline", () => {

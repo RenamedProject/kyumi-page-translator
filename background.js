@@ -163,6 +163,53 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
     return true;
   }
 
+  if (msg.type === "translateSelection") {
+    // popup "Перевести выделенное": the content script reads its own selection
+    relayToTab(msg.tabId, { type: "translateSelection" }).then(sendResponse);
+    return true;
+  }
+
+  if (msg.type === "unblockSite") {
+    // "Разрешить на этом сайте": drop the host from blockedSites, forget the
+    // per-session "already offered" mark and hide a standing block.
+    var blockedHost = msg.host || "";
+    if (blockedHost) {
+      S.getAll().then(function (st) {
+        var list = (st.blockedSites || []).filter(function (x) {
+          var b = String(x || "").trim().toLowerCase().replace(/^www\./, "");
+          return b !== blockedHost && ("." + b) !== ("." + blockedHost);
+        });
+        return S.save({ blockedSites: list });
+      }).then(function () {
+        return relayToTab(msg.tabId, { type: "resetSiteSession" });
+      }).then(function () { sendResponse({ ok: true }); });
+      return true;
+    }
+    sendResponse({ ok: false });
+    return;
+  }
+
+  if (msg.type === "askAgain") {
+    // "Спросить снова на этом сайте": clear the session mark, then let the
+    // content script re-evaluate the offer (without a page reload).
+    relayToTab(msg.tabId, { type: "resetSiteSession" }).then(function () { sendResponse({ ok: true }); });
+    return true;
+  }
+
+  if (msg.type === "openShortcuts") {
+    // The shortcuts page is a browser page; tabs.create is the only way to
+    // reach it from an extension. chrome://extensions/shortcuts works for
+    // Chromium/Chrome/Helium; the callback also tries the active browser's
+    // scheme by messaging the content script is not possible, so use the
+    // standard URL.
+    try {
+      var url = msg.url || "chrome://extensions/shortcuts";
+      chrome.tabs.create({ url: url }, function () { void chrome.runtime.lastError; });
+      sendResponse({ ok: true });
+    } catch (e) { sendResponse({ ok: false }); }
+    return;
+  }
+
   if (msg.type === "openOptions") {
     try {
       chrome.runtime.openOptionsPage();
@@ -276,14 +323,30 @@ if (chrome.commands && chrome.commands.onCommand) {
   });
 }
 
+function allowSessionFromContent() {
+  // chrome.storage.session is service-worker-only by default (trusted
+  // contexts). The content script stores the per-session "already offered"
+  // marks there, so let it in. Everything else stays restricted.
+  try {
+    if (chrome.storage.session && chrome.storage.session.setAccessLevel) {
+      var p = chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" });
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+  } catch (e) { /* older builds: fall back to the message relays below */ }
+}
+
 chrome.runtime.onInstalled.addListener(function () {
   // Warm up settings defaults so the first popup is fast.
   S.getAll();
   ensureMenus();
+  allowSessionFromContent();
 });
 
 // Service worker restarts (sleep/wake) do not fire onInstalled; make sure the
-// context menu exists again after a restart.
+// context menu exists again after a restart (and the session storage stays
+// readable from content scripts).
 chrome.runtime.onStartup.addListener(function () {
   ensureMenus();
+  allowSessionFromContent();
 });
+allowSessionFromContent();

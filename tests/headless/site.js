@@ -15,7 +15,9 @@ const PAGE_EN = `<!doctype html><html lang="en"><head><meta charset="utf-8"><tit
 <pre class="highlight"><code>git clone https://github.com/example/repo.git
 cd repo
 pnpm install</code></pre>
-<button id="add">Add dynamic paragraph</button>
+<button id="add" title="Add a paragraph">Add dynamic paragraph</button>
+<img id="pic" alt="An orange square" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1" height="1">
+<input id="search" placeholder="Search this page">
 <script>
 document.getElementById("add").addEventListener("click", function () {
   var p = document.createElement("p");

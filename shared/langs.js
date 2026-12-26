@@ -15,10 +15,16 @@ var KyumiLangs = (function () {
   var CACHE_TTL = 24 * 60 * 60 * 1000; // 24h
   var FAIL_TTL = 5 * 60 * 1000; // 5 min cooldown after a failed fetch
 
-  // UI languages we ever request the catalog in. Google needs a `hl` code.
+  // UI languages we ever request the catalog in. Google accepts the same
+  // two-letter codes as our _locales (en/ru/de/uk); anything else falls back
+  // to English.
   function apiHl(uiLocale) {
-    if (uiLocale === "ru") return "ru";
-    return "en";
+    switch (uiLocale) {
+      case "ru": return "ru";
+      case "de": return "de";
+      case "uk": return "uk";
+      default: return "en";
+    }
   }
 
   function storageGet(key) {

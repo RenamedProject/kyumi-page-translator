@@ -119,10 +119,16 @@
     $("opt-offer-never").textContent = t("offerNever");
     $("l-auto-delay").textContent = t("settingAutoDelay");
     $("auto-delay-hint").textContent = t("settingAutoDelayHint");
+    $("l-site-mode").textContent = t("siteMode");
+    $("opt-site-ask").textContent = t("siteModeAsk");
+    $("opt-site-once").textContent = t("siteModeOnce");
+    $("opt-site-never").textContent = t("siteModeNever");
+    $("site-mode-hint").textContent = t("settingSiteModeHint");
 
     $("h-pages").textContent = t("sectionPages");
     $("l-show-tooltip").textContent = t("settingShowTooltip");
     $("l-translate-selection").textContent = t("settingTranslateSelection");
+    $("l-translate-attributes").textContent = t("settingTranslateAttributes");
     $("l-max-nodes").textContent = t("settingMaxNodes");
     $("max-nodes-hint").textContent = t("settingMaxNodesHint");
     $("l-max-chunk").textContent = t("settingMaxChunk");
@@ -138,7 +144,11 @@
     $("opt-iface-auto").textContent = t("settingInterfaceLangAuto");
     $("opt-iface-ru").textContent = "Русский";
     $("opt-iface-en").textContent = "English";
-    $("shortcuts-hint").textContent = t("settingShortcutsHint");
+    $("opt-iface-de").textContent = "Deutsch";
+    $("opt-iface-uk").textContent = "Українська";
+    $("interface-lang-note").textContent = t("settingInterfaceLangNote");
+    $("shortcuts-btn").textContent = t("settingShortcutBtn");
+    $("shortcuts-hint").textContent = t("settingShortcutHint");
 
     $("h-about").textContent = t("sectionAbout");
     $("test-btn").textContent = t("settingTestBtn");
@@ -160,8 +170,10 @@
     $("targetLang").value = v.targetLang || "ru";
     $("offerMode").value = v.offerMode || "ask";
     $("autoTranslateDelaySec").value = v.autoTranslateDelaySec === undefined ? 0.35 : v.autoTranslateDelaySec;
+    $("siteMode").value = v.siteMode || "ask";
     $("showTooltip").checked = v.showTooltip !== false;
     $("translateSelection").checked = v.translateSelection !== false;
+    $("translateAttributes").checked = v.translateAttributes === true;
     $("maxNodes").value = v.maxNodes === undefined ? 0 : v.maxNodes;
     $("maxChunkChars").value = v.maxChunkChars === undefined ? 0 : v.maxChunkChars;
     $("blockedSites").value = (v.blockedSites || []).join("\n");
@@ -173,9 +185,11 @@
       sourceLang: $("sourceLang").value,
       targetLang: $("targetLang").value,
       offerMode: $("offerMode").value,
+      siteMode: $("siteMode").value,
       autoTranslateDelaySec: Math.max(0, Math.min(10, parseFloat($("autoTranslateDelaySec").value) || 0)),
       showTooltip: $("showTooltip").checked,
       translateSelection: $("translateSelection").checked,
+      translateAttributes: $("translateAttributes").checked,
       maxNodes: Math.max(0, parseInt($("maxNodes").value, 10) || 0),
       maxChunkChars: Math.max(0, parseInt($("maxChunkChars").value, 10) || 0),
       blockedSites: blockedListFromTextarea(),
@@ -237,6 +251,12 @@
     $("interfaceLang").addEventListener("change", function () {
       settings.interfaceLang = $("interfaceLang").value;
       reloadTexts();
+    });
+
+    $("shortcuts-btn").addEventListener("click", function () {
+      // The shortcut editor is a browser page. chromium / chrome / helium all
+      // expose it at chrome://extensions/shortcuts.
+      chrome.runtime.sendMessage({ __kyumi: true, type: "openShortcuts" }, function () { void chrome.runtime.lastError; });
     });
 
     $("test-btn").addEventListener("click", runTest);
