@@ -1,130 +1,115 @@
-# KYUMI Page Translator 1.0.0
+<p align="center">
+  <img src="icons/icon128.png" width="96" height="96" alt="KYUMI Page Translator">
+</p>
 
-Автоматический перевод страниц для **браузеров на движке Chromium** (Manifest V3):
-Chrome, Chromium, Helium, Brave, Edge, Vivaldi, Opera и другие — компактная плашка
-«перевести страницу?» (перевод — Google).
+<h1 align="center">KYUMI Page Translator</h1>
 
-## Что умеет
+<p align="center">
+  Автоматический перевод страниц для браузеров на движке Chromium · Manifest V3 · Google Translate
+</p>
 
-- **Плашка-предложение.** При открытии страницы на другом языке в правом верхнем углу
-  появляется компактная плашка: «Перевести с English на Русский?» с кнопками
-  **Перевести**, **Не предлагать на этом сайте**, **×**.
-- **Режимы:** спрашивать плашкой (по умолчанию), всегда переводить, никогда.
-- **Перевод страницы** по текстовым узлам DOM — разметка, ссылки и стили сохраняются.
-  Короткие узлы склеиваются в чанки и переводятся пакетом, результат раскладывается
-  обратно по узлам; если количество строк не совпало — узлы переводятся по одному.
-- **Оригинал.** Кнопка «Оригинал» возвращает исходный текст.
-- **Динамический контент.** На переведённой странице отслеживаются новые узлы
-  (бесконечные ленты, SPA-роутинг) и дотягиваются до перевода.
-- **Переводчик — Google** (бесплатный веб-эндпоинт `translate.googleapis.com`),
-  он единственный и работает сразу.
-- **Язык оригинала и перевода прямо в плашке:** два селекта («с языка» и «на язык»),
-  выбор сохраняется в настройках (`sourceLang` / `targetLang`).
-- **Перевод выделенного:** правый клик на выделенном тексте → «Перевести
-  выделенное» → компактный бабл с переводом рядом с выделением (закрывается по
-  Esc/клику вне/смена выделения). Страница при этом не меняется.
-- **Тултип с оригиналом:** наведи на переведённый абзац — над ним появляется
-  подсказка с исходным текстом (пропадает при уходе курсора/скролле).
-- **Popup по клику на иконку:** сайт и определённый язык, языки «с → на»,
-  «Перевести страницу» / «Оригинал», статус, ссылка на настройки. Языки
-  сохраняются и применяются к следующим страницам.
-- **Настройки:** целевой язык, поведение, список сайтов-исключений, язык
-  интерфейса (по системе / русский / английский).
-- **Язык интерфейса** по умолчанию следует системному (`chrome.i18n.getUILanguage()`).
-- **Исключения:** служебные страницы браузера и chrome-extension:// не переводим.
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.0-ff8c1a">
+  <img alt="platform" src="https://img.shields.io/badge/platform-Chromium%20%7C%20Chrome%20%7C%20Helium%20%7C%20Brave%20%7C%20Edge-3d4046">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-3d4046">
+</p>
+
+---
+
+**KYUMI Page Translator** — лёгкое расширение с компактной плашкой-предложением
+«Перевести страницу?». Работает во всех Chromium-браузерах: Chrome, Chromium,
+Helium, Brave, Edge, Vivaldi, Opera.
+
+## Возможности
+
+| | |
+|---|---|
+| 🇬🇧 **Плашка-предложение** | Появляется в правом верхнем углу на странице на другом языке: «Перевести с English на Русский?» → **Перевести** / **Не предлагать на сайте** / **×** |
+| 🌍 **249 языков** | Каталог из Google API, выбор исходного и целевого языка прямо в плашке |
+| 📄 **Перевод по DOM** | Разметка, ссылки и стили сохраняются; блоки кода (`pre`, `.highlight`, `table.code`) не трогаются |
+| ↩️ **Оригинал** | Одна кнопка возвращает исходный текст |
+| ♻️ **Динамический контент** | SPA-роутинг и бесконечные ленты дотягиваются до перевода |
+| ⌨️ **Хоткей и меню** | `Alt+Shift+T` — перевести/оригинал · правый клик — перевод страницы, выделенного и «не предлагать» |
+| 🖱️ **Перевод выделенного** | Выделил → правый клик → компактный бабл с переводом рядом (Esc / клик вне — закрыть) |
+| 💬 **Тултип с оригиналом** | Наведи на переведённый абзац — покажет исходный текст |
+| ⚙️ **Гибкие настройки** | Режим (спрашивать / всегда / никогда), сайты-исключения, язык интерфейса (система / ru / en) |
+| 📊 **Прогресс** | В popup: «Переводим… X/Y», статус страницы |
+
+> Перевод идёт через бесплатный веб-эндпоинт `translate.googleapis.com`.
+
+## Установка
+
+**Из GitHub Releases (рекомендуется)**
+
+1. Скачай [`kyumi-page-translator-1.0.0.zip`](https://github.com/RenamedProject/kyumi-page-translator/releases/latest/download/kyumi-page-translator-1.0.0.zip) и распакуй в папку.
+2. Открой `chrome://extensions` (или `helium://extensions`, `edge://extensions`, `brave://extensions`).
+3. Включи **Режим разработчика** → **Загрузить распакованное** → выбери папку.
+4. Иконка **K** появится на панели.
+
+**Из исходников**
+
+```bash
+git clone https://github.com/RenamedProject/kyumi-page-translator.git
+cd kyumi-page-translator
+# затем chrome://extensions → Загрузить распакованное → эта папка
+```
+
+**Без установки (флаг запуска, пример для Helium)**
+
+Добавь путь в `~/.config/helium-browser-flags.conf` к строке `--load-extension=...`:
+
+```
+--load-extension=/usr/share/omarchy/default/chromium/extensions/copy-url,...,/path/to/kyumi-page-translator
+```
 
 ## Тесты
 
 ```bash
-node tests/run.js                                  # юнит-тесты (node, без зависимостей)
-node tests/headless/run.js --browser helium-browser --extension "$PWD"   # сценарий в headless
+node tests/run.js                                                      # 30 юнит-проверок (без зависимостей)
+node tests/headless/mock-run.js --browser helium-browser --extension "$PWD"   # 15 проверок офлайн (fetch-мок)
+node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 6 проверок с сетью
 ```
 
-Подробности — `tests/README.md`.
+Подробнее — [`tests/README.md`](tests/README.md).
 
 ## Структура
 
 ```
 kyumi-translator/
-├── manifest.json            MV3-манифест (name, version 1.0.0, permissions)
-├── background.js            service worker: запросы к API, состояние вкладок, badge
-├── shared/util.js           языки, нормализация, определение языка страницы
-├── shared/settings.js       chrome.storage.sync + i18n-хелперы
-├── shared/translator.js     клиент Google Translate API
-├── content/dom.js           обход текстовых узлов и сборка чанков
-├── content/widget.js        DOM-виджет плашки
-├── content/content.js       сценарий страницы: предложение, перевод, оригинал, observer
-├── content/selection.js     перевод выделенного текста (бабл)
-├── content/tooltip.js       тултип с оригиналом при наведении
-├── popup/                   popup.html / popup.css / popup.js
-├── options/                 options.html / options.css / options.js
-├── icons/                   icon.svg + icon16/32/48/128.png
-├── docs/                    PERFORMANCE.md, LIMITATIONS.md
-├── tests/                   юнит-тесты (node) + headless-сценарий (CDP)
-└── _locales/{en,ru}/        сообщения интерфейса
+├── manifest.json            MV3-манифест (version 1.0.0)
+├── background.js            service worker: API, состояние вкладок, badge, меню, команды
+├── shared/
+│   ├── util.js              языки, определение языка, hostOf/isBlocked
+│   ├── langs.js             каталог Google (кэш + negative-cache)
+│   ├── settings.js          chrome.storage.sync + i18n
+│   └── translator.js        клиент Google Translate (батчи, LRU, ретраи, дедуп)
+├── content/
+│   ├── dom.js               обход DOM, блоки кода, нарезка длинных узлов
+│   ├── widget.js            плашка/бабл/тултип (shadow DOM)
+│   ├── selection.js         перевод выделенного
+│   ├── tooltip.js           тултип с оригиналом
+│   └── content.js           сценарий страницы: предложение, перевод, observer
+├── popup/ · options/        интерфейс и настройки
+├── icons/ · _locales/       иконка M и сообщения en/ru
+├── docs/                    PERFORMANCE.md · LIMITATIONS.md
+├── scripts/pack.sh          сборка ZIP для релиза
+└── tests/                   юнит (node) + headless CDP (офлайн/сеть)
 ```
 
-## Установка
-
-Расширение написано на стандартном Manifest V3 и работает в любом браузере на
-движке Chromium: **Chrome, Chromium, Helium, Brave, Edge, Vivaldi, Opera**.
-Отдельных сборок под ОС не нужно — достаточно перенести папку.
-
-### Вариант 1 — распакованное расширение (любой Chromium-браузер)
-
-1. Открой страницу расширений: `chrome://extensions` (или `helium://extensions`,
-   `edge://extensions`, `brave://extensions` — у каждого браузера свой адрес).
-2. Включи **Режим разработчика**.
-3. **Загрузить распакованное расширение** → выбери папку `kyumi-translator`.
-4. Иконка «K» появится на панели.
-
-### Вариант 2 — через флаг запуска (пример для Helium в Omarchy)
-
-В `~/.config/helium-browser-flags.conf` к строке `--load-extension=...` добавь
-`/home/kyumi/Work/tries/kyumi-translator` через запятую:
-
-```
---load-extension=/usr/share/omarchy/default/chromium/extensions/copy-url,/usr/share/omarchy/default/chromium/extensions/yt-dlp,/usr/share/omarchy/default/chromium/extensions/whatsapp-slim,/home/kyumi/Work/tries/kyumi-translator
-```
-
-(для других браузеров — `--load-extension` в командной строке/файле флагов).
-
-### Windows
-
-1. Скопируй папку `kyumi-translator` на Windows (например, `C:\kyumi-translator`).
-2. Открой `chrome://extensions` (или `edge://extensions`) → **Режим разработчика** →
-   **Загрузить распакованное** → выбери папку.
-3. После правок файлов нажимай «Обновить» у расширения на странице расширений.
-
-## Проверка (что уже прогнано в headless Helium; API — стандартные Chromium/MV3)
-
-- `helium-browser --headless=new --load-extension=…/kyumi-translator`:
-  - англоязычная страница → плашка появилась, текст корректный;
-  - клик «Перевести страницу» → заголовок и абзацы стали русскими;
-  - «Оригинал» → английский текст вернулся;
-  - русскоязычная страница → предложение не появляется;
-  - «Не предлагать на этом сайте» → домен сохраняется, плашка больше не показывается;
-  - `offerMode: always` → перевод запускается автоматически;
-  - динамически добавленный абзац переводится через ~1–2 с после появления;
-  - опции сохраняются в `chrome.storage.sync`, интерфейс переключается ru/en;
-  - popup открывается, показывает статус, языки и кнопки перевода.
-
-## Сборка ZIP для GitHub Releases
+## Сборка релиза
 
 ```bash
-scripts/pack.sh                 # -> dist/kyumi-page-translator-<version>.zip
+scripts/pack.sh     # → dist/kyumi-page-translator-1.0.0.zip (только файлы расширения)
 ```
 
-В архиве только файлы расширения (`manifest.json` в корне, без `tests/`, `docs/`,
-`.git`). Именно такой zip прикрепляется к GitHub Release: пользователь
-скачивает, распаковывает в папку и загружает как распакованное расширение
-(`chrome://extensions` → «Загрузить распакованное» / «Обновить»).
+ZIP прикрепляется к GitHub Release; после правок обновление ставится кнопкой
+**«Обновить»** на странице расширений.
 
 ## Документация
 
-- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — как ускорялся перевод (батчи, кэш, ретраи, вторая волна) и заметки по отладке в Helium 0.23.
+- [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) — скорость: батчи, кэш, ретраи, две волны; заметки по Helium.
 - [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) — известные ограничения.
-- [`tests/README.md`](tests/README.md) — тесты (юнит + headless, офлайн и с сетью).
+- [`CHANGELOG.md`](CHANGELOG.md) — история версий.
 
 ## Лицензия
 
