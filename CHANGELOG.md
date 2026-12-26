@@ -3,6 +3,16 @@
 Все заметные изменения проекта. Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии — [SemVer](https://semver.org/lang/ru/).
 
+## [1.2.1] — 2026-12-26
+
+### Изменено (рефакторинг, поведение прежнее)
+- `content/content.js` разбит на модули (~1034 → ~607 строк):
+  - `content/session.js` — состояние страницы (`active/busy/from/to/progress/records`), счётчик проходов `passId`, `WeakSet`/`WeakMap` узлов и пометки «раз за сессию» (`chrome.storage.session`);
+  - `content/pass.js` — проход перевода (две волны, `translateChunks`, `applyChunkTranslations`, `prioritizeVisible`), `restoreOriginal` и `MutationObserver` динамического контента;
+  - `content/content.js` остался сценарием: плашка/виджет-вью, сообщения, настройки, boot.
+- `manifest.json`: порядок `content_scripts` — `session.js`, `pass.js` перед `content.js`.
+- Юнит-тесты: `tests/session.test.js` (5 проверок: состояние, `passId`, record/forget, siteMode once round-trip).
+
 ## [1.2.0] — 2026-12-26
 
 ### Добавлено

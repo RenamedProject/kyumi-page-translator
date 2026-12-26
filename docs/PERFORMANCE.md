@@ -30,3 +30,8 @@
   (порядок имён берётся из `_locales`).
 - У flex-элементов в Helium есть особенности с `width: max-content` — плашке
   задана явная `max-width` и `width: max-content` в shadow-DOM.
+- Логика страницы разнесена по модулям: `content/session.js` (состояние и
+  `passId`), `content/pass.js` (проход перевода и observer динамики),
+  `content/content.js` (плашка, сообщения, настройки, boot). Порядок в
+  `content_scripts` (`manifest.json`) важен: `session.js` и `pass.js` идут
+  до `content.js`.

@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/RenamedProject/kyumi-page-translator/actions/workflows/test.yml"><img alt="tests" src="https://github.com/RenamedProject/kyumi-page-translator/actions/workflows/test.yml/badge.svg"></a>
-  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-ff8c1a">
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.1-ff8c1a">
   <img alt="platform" src="https://img.shields.io/badge/platform-Chromium%20%7C%20Chrome%20%7C%20Helium%20%7C%20Brave%20%7C%20Edge-3d4046">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-3d4046">
 </p>
@@ -91,7 +91,7 @@ cd kyumi-page-translator
 ## Тесты
 
 ```bash
-node tests/run.js                                                      # 35 юнит-проверок (без зависимостей)
+node tests/run.js                                                      # 40 юнит-проверок (без зависимостей)
 node tests/headless/mock-run.js --browser helium-browser --extension "$PWD"   # 28 проверок офлайн (fetch-мок)
 node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 6 проверок с сетью
 ```
@@ -102,7 +102,7 @@ node tests/headless/run.js --browser helium-browser --extension "$PWD"        # 
 
 ```
 kyumi-translator/
-├── manifest.json            MV3-манифест (version 1.2.0)
+├── manifest.json            MV3-манифест (version 1.2.1)
 ├── background.js            service worker: API, состояние вкладок, badge, меню, команды
 ├── shared/
 │   ├── util.js              языки, определение языка, hostOf/isBlocked
@@ -110,11 +110,13 @@ kyumi-translator/
 │   ├── settings.js          chrome.storage.sync + i18n
 │   └── translator.js        клиент Google Translate (батчи, LRU, ретраи, дедуп)
 ├── content/
-│   ├── dom.js               обход DOM, блоки кода, нарезка длинных узлов
+│   ├── dom.js               обход DOM, блоки кода, нарезка длинных узлов, атрибуты
 │   ├── widget.js            плашка/бабл/тултип/словарь (shadow DOM)
+│   ├── session.js           состояние страницы, passId, WeakSet/WeakMap, siteMode-сессия
+│   ├── pass.js              проход перевода (две волны), observer динамики
 │   ├── selection.js         перевод выделенного
-│   ├── tooltip.js           тултип с оригиналом
-│   └── content.js           сценарий страницы: предложение, перевод, observer
+│   ├── tooltip.js           тултип с оригиналом + словарь по клику
+│   └── content.js           сценарий страницы: плашка, сообщения, настройки, boot
 ├── popup/ · options/        интерфейс и настройки
 ├── icons/ · _locales/       иконка M и сообщения en/ru/de/uk
 ├── docs/                    USAGE.md · PERFORMANCE.md · LIMITATIONS.md · screenshots/
@@ -126,8 +128,8 @@ kyumi-translator/
 ## Сборка релиза
 
 ```bash
-scripts/pack.sh          # → dist/kyumi-page-translator-1.2.0.zip (только файлы расширения)
-scripts/release.sh 1.2.0 # версия везде + CHANGELOG-проверка + тесты + ZIP + тег v1.2.0
+scripts/pack.sh          # → dist/kyumi-page-translator-1.2.1.zip (только файлы расширения)
+scripts/release.sh 1.2.1 # версия везде + CHANGELOG-проверка + тесты + ZIP + тег v1.2.1
 ```
 
 ZIP прикрепляется к GitHub Release; после правок обновление ставится кнопкой
